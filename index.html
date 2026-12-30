@@ -1,0 +1,4538 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#12060b">
+  <title>For My Prottu, Our Story and 2027</title>
+
+  <!-- Romantic English & Bangla typography with graceful system fallbacks -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Hind+Siliguri:wght@300;400;500;600&family=Noto+Serif+Bengali:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    /* =====================================================================
+       DESIGN TOKENS & RESET
+       Deep burgundy, plum black, soft blush pink, warm antique gold
+    ===================================================================== */
+    :root {
+      --bg-void: #0b0407;
+      --bg-deep: #14070d;
+      --bg-plum: #210a14;
+      --bg-burgundy: #360f1e;
+      --bg-wine: #4b1528;
+
+      --rose-soft: #f5c6d2;
+      --rose-blush: #e89cb0;
+      --rose-muted: #c98699;
+      --gold-light: #f3dcab;
+      --gold: #dfb870;
+      --gold-deep: #a97d3c;
+
+      --text-main: #f9eff2;
+      --text-soft: #e6d3d9;
+      --text-muted: #c4a8b2;
+
+      --border-gold: rgba(223, 184, 112, 0.28);
+      --border-gold-strong: rgba(223, 184, 112, 0.65);
+
+      --shadow-deep: 0 24px 68px rgba(0, 0, 0, 0.6);
+      --shadow-glow: 0 0 42px rgba(232, 156, 176, 0.16), 0 0 20px rgba(223, 184, 112, 0.14);
+
+      --font-serif: "Cormorant Garamond", "Noto Serif Bengali", Georgia, serif;
+      --font-bn-serif: "Noto Serif Bengali", "Cormorant Garamond", "Nirmala UI", Georgia, serif;
+      --font-bn-sans: "Hind Siliguri", "Plus Jakarta Sans", "Nirmala UI", "Segoe UI", sans-serif;
+      --font-script: "Caveat", "Brush Script MT", "Segoe Script", cursive;
+      --font-sans: "Plus Jakarta Sans", "Hind Siliguri", "Nirmala UI", "Segoe UI", sans-serif;
+
+      --radius-sm: 12px;
+      --radius-md: 18px;
+      --radius-lg: 26px;
+
+      /* Silky unified motion curves */
+      --ease-silk: cubic-bezier(0.22, 1, 0.36, 1);
+      --ease-soft: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-spring: cubic-bezier(0.34, 1.32, 0.64, 1);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg-void);
+      color: var(--text-main);
+      font-family: var(--font-bn-sans);
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+      overflow-x: hidden;
+    }
+
+    body {
+      min-height: 100vh;
+      background:
+        radial-gradient(ellipse 80% 50% at 18% 12%, rgba(75, 21, 40, 0.44), transparent 60%),
+        radial-gradient(ellipse 70% 55% at 85% 32%, rgba(54, 15, 30, 0.4), transparent 62%),
+        radial-gradient(ellipse 80% 60% at 50% 88%, rgba(75, 21, 40, 0.36), transparent 65%),
+        linear-gradient(180deg, var(--bg-void) 0%, var(--bg-deep) 35%, #180810 70%, var(--bg-void) 100%);
+      color: var(--text-main);
+      line-height: 1.78;
+      overflow-x: hidden;
+    }
+
+    body.is-locked {
+      overflow: hidden;
+      height: 100vh;
+    }
+
+    /* Subtle tactile paper grain overlay */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      opacity: 0.032;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+    }
+
+    /* Ambient floating candlelit aura */
+    body::after {
+      content: "";
+      position: fixed;
+      inset: -10%;
+      pointer-events: none;
+      z-index: 0;
+      background:
+        radial-gradient(circle at 30% 25%, rgba(232, 156, 176, 0.045), transparent 45%),
+        radial-gradient(circle at 75% 70%, rgba(223, 184, 112, 0.04), transparent 45%);
+      animation: ambient-drift 18s ease-in-out infinite alternate;
+    }
+
+    @keyframes ambient-drift {
+      0% { transform: translate3d(-1.5%, -1%, 0) scale(1); }
+      100% { transform: translate3d(1.5%, 1.2%, 0) scale(1.04); }
+    }
+
+    button, input {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      background: none;
+      border: none;
+    }
+
+    button:focus-visible,
+    a:focus-visible,
+    input:focus-visible {
+      outline: 2px solid var(--gold);
+      outline-offset: 3px;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    .bn-serif {
+      font-family: var(--font-bn-serif);
+    }
+
+    .en-serif {
+      font-family: var(--font-serif);
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      border: 0;
+    }
+
+    /* Canvases */
+    #ambient-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    #fireworks-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 90;
+      opacity: 0;
+      transition: opacity 0.8s var(--ease-silk);
+    }
+
+    #fireworks-canvas.is-active {
+      opacity: 1;
+    }
+
+    /* Top reading progress ribbon */
+    .scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 2.5px;
+      width: 0%;
+      background: linear-gradient(90deg, var(--rose-blush), var(--gold-light), var(--gold));
+      z-index: 82;
+      box-shadow: 0 0 14px rgba(223, 184, 112, 0.58);
+      transition: width 0.14s var(--ease-silk);
+    }
+
+    /* =====================================================================
+       A. COUNTDOWN LOCK SCREEN
+    ===================================================================== */
+    .lock-screen {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 18px;
+      background:
+        radial-gradient(ellipse 75% 55% at 50% 25%, rgba(75, 21, 40, 0.7), transparent 68%),
+        radial-gradient(ellipse 65% 45% at 15% 85%, rgba(54, 15, 30, 0.64), transparent 65%),
+        radial-gradient(ellipse 65% 45% at 88% 82%, rgba(62, 18, 34, 0.6), transparent 65%),
+        linear-gradient(180deg, #090306 0%, #15070e 52%, #0a0306 100%);
+      overflow-y: auto;
+      opacity: 1;
+      transform: scale(1);
+      filter: blur(0px);
+      transition: opacity 1.15s var(--ease-silk), transform 1.15s var(--ease-silk), filter 1s var(--ease-silk), visibility 1.15s;
+    }
+
+    .lock-screen.is-unlocked {
+      opacity: 0;
+      transform: scale(1.06);
+      filter: blur(10px);
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .lock-rain-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .lock-raindrop {
+      position: absolute;
+      top: -110px;
+      width: 1px;
+      background: linear-gradient(180deg, transparent, rgba(245, 198, 210, 0.38), rgba(223, 184, 112, 0.14));
+      animation: fall-rain linear infinite;
+      will-change: transform, opacity;
+    }
+
+    @keyframes fall-rain {
+      0% { transform: translate3d(0, -10vh, 0); opacity: 0; }
+      15% { opacity: 0.72; }
+      85% { opacity: 0.52; }
+      100% { transform: translate3d(-22px, 118vh, 0); opacity: 0; }
+    }
+
+    .lock-card {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 670px;
+      padding: 52px 38px 42px;
+      border-radius: var(--radius-lg);
+      background:
+        radial-gradient(circle at 50% 0%, rgba(112, 31, 56, 0.38), transparent 55%),
+        linear-gradient(180deg, rgba(29, 10, 19, 0.94), rgba(18, 6, 12, 0.97));
+      border: 1px solid var(--border-gold);
+      box-shadow: var(--shadow-deep), inset 0 0 0 1px rgba(245, 198, 210, 0.08);
+      text-align: center;
+      margin: auto;
+      animation: card-arrive 1.1s var(--ease-soft) both;
+    }
+
+    @keyframes card-arrive {
+      from { opacity: 0; transform: translate3d(0, 26px, 0) scale(0.97); filter: blur(6px); }
+      to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); filter: blur(0); }
+    }
+
+    .lock-card::before {
+      content: "";
+      position: absolute;
+      inset: 10px;
+      border: 1px solid rgba(223, 184, 112, 0.16);
+      border-radius: 18px;
+      pointer-events: none;
+    }
+
+    .corner-ornament {
+      position: absolute;
+      width: 26px;
+      height: 26px;
+      pointer-events: none;
+      opacity: 0.75;
+    }
+    .corner-ornament.tl { top: 16px; left: 16px; }
+    .corner-ornament.tr { top: 16px; right: 16px; transform: scaleX(-1); }
+    .corner-ornament.bl { bottom: 16px; left: 16px; transform: scaleY(-1); }
+    .corner-ornament.br { bottom: 16px; right: 16px; transform: scale(-1, -1); }
+
+    .lock-eyebrow {
+      font-family: var(--font-sans);
+      font-size: 0.72rem;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 14px;
+    }
+
+    .lock-title {
+      font-family: var(--font-script);
+      font-size: clamp(2.85rem, 7.2vw, 4.4rem);
+      font-weight: 600;
+      line-height: 1.08;
+      color: var(--rose-soft);
+      text-shadow: 0 4px 28px rgba(232, 156, 176, 0.28);
+      margin-bottom: 12px;
+    }
+
+    .lock-subtitle {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: clamp(1.18rem, 3vw, 1.54rem);
+      color: var(--text-soft);
+      max-width: 470px;
+      margin: 0 auto 28px;
+      line-height: 1.48;
+    }
+
+    .ornament-divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      margin: 0 auto 28px;
+      max-width: 280px;
+      color: var(--gold);
+    }
+
+    .ornament-divider span {
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--border-gold-strong), transparent);
+    }
+
+    .ornament-divider svg {
+      animation: gentle-heartbeat 2.8s ease-in-out infinite;
+    }
+
+    @keyframes gentle-heartbeat {
+      0%, 100% { transform: scale(1); }
+      14% { transform: scale(1.18); }
+      28% { transform: scale(1); }
+      42% { transform: scale(1.12); }
+      60% { transform: scale(1); }
+    }
+
+    .countdown-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .countdown-box {
+      padding: 18px 8px 14px;
+      border-radius: var(--radius-md);
+      background: linear-gradient(180deg, rgba(58, 17, 32, 0.62), rgba(24, 8, 15, 0.88));
+      border: 1px solid rgba(223, 184, 112, 0.24);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+      position: relative;
+      overflow: hidden;
+      transition: border-color 0.4s ease, transform 0.4s var(--ease-silk);
+    }
+
+    .countdown-box:hover {
+      border-color: rgba(223, 184, 112, 0.5);
+      transform: translateY(-2px);
+    }
+
+    .countdown-box::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(245, 198, 210, 0.06), transparent 45%);
+      pointer-events: none;
+    }
+
+    .countdown-value {
+      display: block;
+      font-family: var(--font-serif);
+      font-variant-numeric: tabular-nums;
+      font-size: clamp(2rem, 5.2vw, 3.1rem);
+      font-weight: 600;
+      line-height: 1;
+      color: var(--gold-light);
+      text-shadow: 0 2px 16px rgba(223, 184, 112, 0.28);
+      margin-bottom: 8px;
+    }
+
+    .countdown-value.tick {
+      animation: num-flip 0.48s var(--ease-silk);
+    }
+
+    @keyframes num-flip {
+      0% { opacity: 0.45; transform: translate3d(0, -8px, 0) scale(0.95); }
+      100% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+    }
+
+    .countdown-label {
+      display: block;
+      font-family: var(--font-sans);
+      font-size: 0.68rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--rose-muted);
+    }
+
+    .lock-note {
+      font-family: var(--font-bn-serif);
+      font-size: 0.96rem;
+      color: var(--text-soft);
+      margin-bottom: 24px;
+      line-height: 1.8;
+    }
+
+    .lock-secret-area {
+      position: relative;
+      z-index: 3;
+      border-top: 1px solid rgba(223, 184, 112, 0.14);
+      padding-top: 20px;
+    }
+
+    .secret-toggle-btn {
+      font-family: var(--font-sans);
+      font-size: 0.78rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold);
+      padding: 9px 18px;
+      border-radius: 999px;
+      border: 1px solid rgba(223, 184, 112, 0.3);
+      transition: all 0.35s var(--ease-silk);
+    }
+
+    .secret-toggle-btn:hover {
+      background: rgba(223, 184, 112, 0.12);
+      border-color: var(--gold);
+      transform: translateY(-1px);
+    }
+
+    .secret-form-wrap {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.5s var(--ease-silk), margin-top 0.5s var(--ease-silk), opacity 0.45s ease;
+      opacity: 0;
+    }
+
+    .secret-form-wrap.is-open {
+      grid-template-rows: 1fr;
+      margin-top: 16px;
+      opacity: 1;
+    }
+
+    .secret-form-inner {
+      overflow: hidden;
+    }
+
+    .secret-form {
+      margin: 0 auto;
+      max-width: 350px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding: 2px;
+    }
+
+    .secret-input-row {
+      display: flex;
+      gap: 8px;
+    }
+
+    .secret-input {
+      flex: 1;
+      min-width: 0;
+      background: rgba(14, 5, 9, 0.88);
+      border: 1px solid rgba(223, 184, 112, 0.34);
+      border-radius: 999px;
+      padding: 10px 16px;
+      font-family: var(--font-sans);
+      font-size: 0.88rem;
+      letter-spacing: 0.12em;
+      text-align: center;
+      color: var(--gold-light);
+      text-transform: uppercase;
+      transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .secret-input::placeholder {
+      color: rgba(191, 163, 173, 0.58);
+      text-transform: none;
+      letter-spacing: 0.04em;
+    }
+
+    .secret-input:focus {
+      outline: none;
+      border-color: var(--gold);
+      box-shadow: 0 0 0 3px rgba(223, 184, 112, 0.16);
+    }
+
+    .secret-submit-btn {
+      padding: 10px 22px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #c9994e, #ebd094);
+      color: #1a070f;
+      font-family: var(--font-sans);
+      font-weight: 600;
+      font-size: 0.82rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      white-space: nowrap;
+      transition: transform 0.3s var(--ease-silk), box-shadow 0.3s ease;
+    }
+
+    .secret-submit-btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 8px 22px rgba(223, 184, 112, 0.34);
+    }
+
+    .secret-feedback {
+      font-family: var(--font-bn-sans);
+      font-size: 0.86rem;
+      min-height: 1.3em;
+      color: var(--rose-blush);
+    }
+
+    .shake {
+      animation: shake-anim 0.48s var(--ease-silk);
+    }
+
+    @keyframes shake-anim {
+      0%, 100% { transform: translateX(0); }
+      18% { transform: translateX(-7px); }
+      38% { transform: translateX(7px); }
+      58% { transform: translateX(-4px); }
+      78% { transform: translateX(4px); }
+    }
+
+    /* =====================================================================
+       FLOATING BACKGROUND MUSIC CONTROLLER & PREVIEW BADGE
+    ===================================================================== */
+    .music-control {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      z-index: 88;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 15px 9px 11px;
+      border-radius: 999px;
+      background: rgba(24, 8, 15, 0.9);
+      border: 1px solid rgba(223, 184, 112, 0.42);
+      box-shadow: 0 12px 34px rgba(0, 0, 0, 0.52), 0 0 22px rgba(232, 156, 176, 0.12);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      transition: transform 0.38s var(--ease-silk), border-color 0.3s ease, box-shadow 0.35s ease;
+    }
+
+    .music-control:hover {
+      transform: translateY(-2px);
+      border-color: var(--gold);
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.58), 0 0 28px rgba(223, 184, 112, 0.22);
+    }
+
+    .music-toggle-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--gold-light);
+      font-size: 0.84rem;
+      letter-spacing: 0.02em;
+    }
+
+    .eq-bars {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, rgba(165, 48, 72, 0.72), rgba(66, 14, 29, 0.92));
+      border: 1px solid rgba(223, 184, 112, 0.55);
+      display: inline-flex;
+      align-items: flex-end;
+      justify-content: center;
+      gap: 2.5px;
+      padding-bottom: 7px;
+      flex-shrink: 0;
+    }
+
+    .eq-bar {
+      width: 2.5px;
+      height: 6px;
+      border-radius: 99px;
+      background: var(--gold-light);
+      transform-origin: bottom center;
+      transition: transform 0.3s ease;
+    }
+
+    .music-control.is-playing .eq-bar:nth-child(1) { animation: eq-bounce 0.88s ease-in-out infinite; }
+    .music-control.is-playing .eq-bar:nth-child(2) { animation: eq-bounce 0.72s ease-in-out infinite 0.16s; }
+    .music-control.is-playing .eq-bar:nth-child(3) { animation: eq-bounce 0.96s ease-in-out infinite 0.32s; }
+    .music-control.is-playing .eq-bar:nth-child(4) { animation: eq-bounce 0.8s ease-in-out infinite 0.22s; }
+
+    @keyframes eq-bounce {
+      0%, 100% { transform: scaleY(0.45); }
+      50% { transform: scaleY(1.95); }
+    }
+
+    .music-label-text {
+      font-family: var(--font-bn-sans);
+      font-weight: 500;
+      white-space: nowrap;
+      color: var(--rose-soft);
+    }
+
+    .music-volume-wrap {
+      display: inline-flex;
+      align-items: center;
+      width: 0;
+      overflow: hidden;
+      opacity: 0;
+      transition: width 0.42s var(--ease-silk), opacity 0.35s ease;
+    }
+
+    .music-control:hover .music-volume-wrap,
+    .music-control:focus-within .music-volume-wrap {
+      width: 68px;
+      opacity: 1;
+    }
+
+    .music-volume {
+      width: 64px;
+      accent-color: var(--gold);
+      cursor: pointer;
+    }
+
+    .music-control.has-error {
+      opacity: 0.75;
+    }
+
+    .preview-badge {
+      position: fixed;
+      bottom: 18px;
+      left: 18px;
+      z-index: 75;
+      display: none;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 15px;
+      border-radius: 999px;
+      background: rgba(24, 8, 15, 0.92);
+      border: 1px solid var(--border-gold);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.48);
+      font-family: var(--font-sans);
+      font-size: 0.74rem;
+      color: var(--gold-light);
+      letter-spacing: 0.06em;
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+
+    .preview-badge.is-visible {
+      display: inline-flex;
+      animation: fade-rise 0.6s var(--ease-silk) both;
+    }
+
+    .preview-badge button {
+      color: var(--rose-soft);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      font-size: 0.74rem;
+    }
+
+    /* =====================================================================
+       MAIN EXPERIENCE WRAPPER & NAVIGATION
+    ===================================================================== */
+    .story-app {
+      position: relative;
+      z-index: 5;
+      opacity: 0;
+      transform: translate3d(0, 18px, 0);
+      transition: opacity 1.1s var(--ease-silk), transform 1.1s var(--ease-silk);
+    }
+
+    .story-app.is-ready {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+    }
+
+    .site-nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 70;
+      padding: 14px 26px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: rgba(13, 5, 9, 0.78);
+      border-bottom: 1px solid rgba(223, 184, 112, 0.14);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      transform: translate3d(0, -100%, 0);
+      transition: transform 0.65s var(--ease-silk);
+    }
+
+    .site-nav.is-visible {
+      transform: translate3d(0, 0, 0);
+    }
+
+    .nav-brand {
+      font-family: var(--font-script);
+      font-size: 1.7rem;
+      color: var(--rose-soft);
+      line-height: 1;
+      white-space: nowrap;
+      transition: color 0.3s ease;
+    }
+
+    .nav-brand:hover {
+      color: var(--gold-light);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-family: var(--font-sans);
+      font-size: 0.78rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      transition: color 0.3s ease;
+      position: relative;
+      padding: 4px 0;
+    }
+
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+      transform: scaleX(0);
+      transform-origin: center;
+      transition: transform 0.38s var(--ease-silk);
+    }
+
+    .nav-links a:hover,
+    .nav-links a.is-active {
+      color: var(--gold-light);
+    }
+
+    .nav-links a.is-active::after,
+    .nav-links a:hover::after {
+      transform: scaleX(1);
+    }
+
+    .nav-menu-btn {
+      display: none;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 1px solid var(--border-gold);
+      align-items: center;
+      justify-content: center;
+      color: var(--gold-light);
+      transition: background 0.3s ease, border-color 0.3s ease;
+    }
+
+    .nav-menu-btn:hover {
+      background: rgba(223, 184, 112, 0.12);
+      border-color: var(--gold);
+    }
+
+    .mobile-drawer {
+      position: fixed;
+      top: 68px;
+      right: 16px;
+      left: 16px;
+      z-index: 69;
+      padding: 16px;
+      border-radius: var(--radius-md);
+      background: rgba(21, 8, 14, 0.97);
+      border: 1px solid var(--border-gold);
+      box-shadow: var(--shadow-deep);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      opacity: 0;
+      transform: translate3d(0, -14px, 0) scale(0.98);
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 0.36s var(--ease-silk), transform 0.42s var(--ease-silk), visibility 0.36s;
+    }
+
+    .mobile-drawer.is-open {
+      opacity: 1;
+      transform: translate3d(0, 0, 0) scale(1);
+      visibility: visible;
+      pointer-events: auto;
+    }
+
+    .mobile-drawer a {
+      padding: 11px 14px;
+      border-radius: 10px;
+      font-family: var(--font-sans);
+      font-size: 0.88rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-soft);
+      border-bottom: 1px solid rgba(223, 184, 112, 0.08);
+      transition: background 0.25s ease, color 0.25s ease;
+    }
+
+    .mobile-drawer a:hover {
+      background: rgba(223, 184, 112, 0.09);
+      color: var(--gold-light);
+    }
+
+    .mobile-drawer a:last-child {
+      border-bottom: none;
+    }
+
+    /* Shared section layout */
+    .story-section {
+      position: relative;
+      padding: 108px 22px;
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+
+    .section-header {
+      text-align: center;
+      max-width: 700px;
+      margin: 0 auto 64px;
+    }
+
+    .section-eyebrow {
+      display: inline-block;
+      font-family: var(--font-sans);
+      font-size: 0.72rem;
+      letter-spacing: 0.26em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 14px;
+    }
+
+    .section-title {
+      font-family: var(--font-serif);
+      font-size: clamp(2.15rem, 4.6vw, 3.35rem);
+      font-weight: 500;
+      line-height: 1.16;
+      color: var(--text-main);
+      margin-bottom: 16px;
+    }
+
+    .section-title em {
+      font-style: italic;
+      color: var(--rose-soft);
+    }
+
+    .section-subtitle {
+      font-family: var(--font-bn-serif);
+      font-size: 1.08rem;
+      color: var(--text-muted);
+      line-height: 1.88;
+    }
+
+    .section-rule {
+      width: 100%;
+      max-width: 900px;
+      height: 1px;
+      margin: 0 auto;
+      background: linear-gradient(90deg, transparent, rgba(223, 184, 112, 0.26), transparent);
+    }
+
+    /* Silky scroll reveal classes */
+    .reveal {
+      opacity: 0;
+      transform: translate3d(0, 32px, 0);
+      transition: opacity 0.95s var(--ease-silk), transform 0.95s var(--ease-silk);
+      transition-delay: var(--stagger, 0ms);
+      will-change: opacity, transform;
+    }
+
+    .reveal.is-in {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+    }
+
+    .reveal-left {
+      opacity: 0;
+      transform: translate3d(-34px, 0, 0);
+      transition: opacity 0.95s var(--ease-silk), transform 0.95s var(--ease-silk);
+    }
+
+    .reveal-right {
+      opacity: 0;
+      transform: translate3d(34px, 0, 0);
+      transition: opacity 0.95s var(--ease-silk), transform 0.95s var(--ease-silk);
+    }
+
+    .reveal-left.is-in,
+    .reveal-right.is-in {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+    }
+
+    @keyframes fade-rise {
+      from { opacity: 0; transform: translate3d(0, 14px, 0); }
+      to { opacity: 1; transform: translate3d(0, 0, 0); }
+    }
+
+    /* Satin sheen gold buttons */
+    .btn-gold {
+      position: relative;
+      overflow: hidden;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 13px 30px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #c6964b, #f0d7a0);
+      color: #1c0710;
+      font-family: var(--font-sans);
+      font-size: 0.84rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      box-shadow: 0 10px 30px rgba(223, 184, 112, 0.24);
+      transition: transform 0.38s var(--ease-silk), box-shadow 0.38s ease;
+    }
+
+    .btn-gold::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(110deg, transparent 20%, rgba(255, 255, 255, 0.45) 50%, transparent 80%);
+      transform: translateX(-120%);
+      transition: transform 0.8s var(--ease-silk);
+    }
+
+    .btn-gold:hover {
+      transform: translateY(-2px) scale(1.01);
+      box-shadow: 0 16px 38px rgba(223, 184, 112, 0.38);
+    }
+
+    .btn-gold:hover::after {
+      transform: translateX(120%);
+    }
+
+    .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 22px;
+      border-radius: 999px;
+      border: 1px solid var(--border-gold);
+      color: var(--gold-light);
+      font-family: var(--font-sans);
+      font-size: 0.78rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      transition: background 0.32s ease, border-color 0.32s ease, transform 0.32s var(--ease-silk);
+    }
+
+    .btn-outline:hover {
+      background: rgba(223, 184, 112, 0.12);
+      border-color: var(--gold);
+      transform: translateY(-2px);
+    }
+
+    /* =====================================================================
+       B. CINEMATIC INTRODUCTION
+    ===================================================================== */
+    .hero-section {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 110px 22px 84px;
+      text-align: center;
+      overflow: hidden;
+    }
+
+    .hero-glow {
+      position: absolute;
+      width: min(720px, 96vw);
+      height: min(720px, 96vw);
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(138, 35, 66, 0.32) 0%, rgba(54, 15, 30, 0.09) 46%, transparent 72%);
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+      animation: breathe-glow 8s ease-in-out infinite;
+    }
+
+    @keyframes breathe-glow {
+      0%, 100% { transform: translate(-50%, -50%) scale(1); opacity: 0.76; }
+      50% { transform: translate(-50%, -50%) scale(1.1); opacity: 1; }
+    }
+
+    .hero-inner {
+      position: relative;
+      z-index: 3;
+      max-width: 790px;
+      margin: 0 auto;
+      will-change: transform, opacity;
+    }
+
+    .hero-chapter-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-sans);
+      font-size: 0.72rem;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 28px;
+    }
+
+    .hero-name {
+      font-family: var(--font-script);
+      font-size: clamp(3.7rem, 11vw, 6.5rem);
+      line-height: 1.02;
+      color: var(--rose-soft);
+      text-shadow: 0 8px 36px rgba(232, 156, 176, 0.3);
+      margin-bottom: 22px;
+    }
+
+    .hero-question {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: clamp(1.5rem, 3.8vw, 2.38rem);
+      color: var(--text-soft);
+      margin-bottom: 26px;
+      line-height: 1.35;
+    }
+
+    .hero-statement {
+      font-family: var(--font-serif);
+      font-size: clamp(1.88rem, 4.4vw, 3.05rem);
+      font-weight: 500;
+      line-height: 1.24;
+      background: linear-gradient(120deg, #fae8ee 15%, #f5c6d2 50%, #e7c27a 90%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      margin: 0 auto 28px;
+      max-width: 680px;
+    }
+
+    .hero-intro-copy {
+      font-family: var(--font-bn-serif);
+      font-size: 1.12rem;
+      color: var(--text-soft);
+      max-width: 590px;
+      margin: 0 auto 40px;
+      line-height: 1.95;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+    }
+
+    .hero-step {
+      opacity: 0;
+      transform: translate3d(0, 26px, 0);
+      filter: blur(5px);
+      transition: opacity 1.15s var(--ease-silk), transform 1.15s var(--ease-silk), filter 1.1s var(--ease-silk);
+    }
+
+    .hero-step.is-shown {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+      filter: blur(0px);
+    }
+
+    .scroll-cue {
+      position: absolute;
+      bottom: 28px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      color: var(--gold);
+      font-family: var(--font-sans);
+      font-size: 0.68rem;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      opacity: 0.78;
+      animation: float-cue 3s ease-in-out infinite;
+    }
+
+    @keyframes float-cue {
+      0%, 100% { transform: translate3d(-50%, 0, 0); }
+      50% { transform: translate3d(-50%, 8px, 0); }
+    }
+
+    /* =====================================================================
+       C. RELATIONSHIP TIMELINE (with Animated Scroll Spine)
+    ===================================================================== */
+    .timeline-wrap {
+      position: relative;
+      padding: 18px 0;
+    }
+
+    .timeline-spine {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      width: 1px;
+      transform: translateX(-50%);
+      background: linear-gradient(180deg, transparent, rgba(223, 184, 112, 0.2) 8%, rgba(223, 184, 112, 0.2) 92%, transparent);
+    }
+
+    .timeline-spine-fill {
+      position: absolute;
+      top: 0;
+      left: 50%;
+      width: 2px;
+      height: 0%;
+      transform: translateX(-50%);
+      background: linear-gradient(180deg, rgba(245, 198, 210, 0.5), var(--gold-light), var(--gold));
+      box-shadow: 0 0 12px rgba(223, 184, 112, 0.45);
+      transition: height 0.2s linear;
+    }
+
+    .timeline-item {
+      position: relative;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 56px;
+      align-items: center;
+      margin-bottom: 72px;
+    }
+
+    .timeline-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .timeline-node {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: var(--bg-deep);
+      border: 2px solid var(--gold);
+      box-shadow: 0 0 0 6px rgba(223, 184, 112, 0.12), 0 0 20px rgba(232, 156, 176, 0.35);
+      z-index: 3;
+      transition: transform 0.45s var(--ease-spring), background 0.4s ease, box-shadow 0.4s ease;
+    }
+
+    .timeline-item:hover .timeline-node {
+      transform: translate(-50%, -50%) scale(1.28);
+      background: var(--gold-light);
+      box-shadow: 0 0 0 10px rgba(223, 184, 112, 0.18), 0 0 26px rgba(245, 198, 210, 0.5);
+    }
+
+    .timeline-item:nth-child(odd) .timeline-card-col { order: 2; }
+    .timeline-item:nth-child(odd) .timeline-visual-col { order: 1; }
+
+    .timeline-card {
+      position: relative;
+      padding: 34px 32px;
+      border-radius: var(--radius-lg);
+      background: linear-gradient(160deg, rgba(44, 14, 26, 0.92), rgba(20, 7, 13, 0.95));
+      border: 1px solid var(--border-gold);
+      box-shadow: var(--shadow-deep);
+      transition: transform 0.48s var(--ease-silk), border-color 0.4s ease, box-shadow 0.45s ease;
+    }
+
+    .timeline-card:hover {
+      transform: translateY(-6px);
+      border-color: var(--border-gold-strong);
+      box-shadow: var(--shadow-deep), var(--shadow-glow);
+    }
+
+    .timeline-date {
+      display: inline-block;
+      font-family: var(--font-sans);
+      font-size: 0.76rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--gold);
+      padding: 5px 13px;
+      border-radius: 999px;
+      border: 1px solid rgba(223, 184, 112, 0.32);
+      background: rgba(223, 184, 112, 0.08);
+      margin-bottom: 14px;
+    }
+
+    .timeline-title {
+      font-family: var(--font-serif);
+      font-size: clamp(1.55rem, 2.8vw, 2.02rem);
+      font-weight: 600;
+      color: var(--rose-soft);
+      line-height: 1.24;
+      margin-bottom: 14px;
+    }
+
+    .timeline-desc {
+      font-family: var(--font-bn-serif);
+      font-size: 1.05rem;
+      color: var(--text-soft);
+      line-height: 1.9;
+      margin-bottom: 18px;
+    }
+
+    .timeline-more-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-family: var(--font-bn-sans);
+      font-size: 0.88rem;
+      font-weight: 500;
+      color: var(--gold-light);
+      padding: 5px 0;
+      border-bottom: 1px solid rgba(223, 184, 112, 0.42);
+      transition: color 0.3s ease, border-color 0.3s ease, transform 0.3s var(--ease-silk);
+    }
+
+    .timeline-more-btn:hover {
+      color: var(--rose-soft);
+      border-color: var(--rose-soft);
+      transform: translateX(3px);
+    }
+
+    .timeline-reflection {
+      display: grid;
+      grid-template-rows: 0fr;
+      opacity: 0;
+      transition: grid-template-rows 0.55s var(--ease-silk), margin-top 0.5s var(--ease-silk), opacity 0.45s ease;
+    }
+
+    .timeline-reflection.is-open {
+      grid-template-rows: 1fr;
+      margin-top: 16px;
+      opacity: 1;
+    }
+
+    .timeline-reflection-inner {
+      overflow: hidden;
+    }
+
+    .timeline-reflection-box {
+      padding: 16px 18px;
+      border-radius: var(--radius-sm);
+      border-left: 2px solid var(--gold);
+      background: rgba(15, 5, 10, 0.68);
+      font-family: var(--font-bn-serif);
+      font-size: 1.02rem;
+      line-height: 1.88;
+      color: var(--text-soft);
+      transform: translateY(-6px);
+      transition: transform 0.5s var(--ease-silk);
+    }
+
+    .timeline-reflection.is-open .timeline-reflection-box {
+      transform: translateY(0);
+    }
+
+    .timeline-photo-frame {
+      margin-top: 16px;
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      border: 1px solid rgba(223, 184, 112, 0.28);
+    }
+
+    .timeline-photo-frame img {
+      width: 100%;
+      height: auto;
+      max-height: 280px;
+      object-fit: cover;
+      transition: transform 0.7s var(--ease-silk);
+    }
+
+    .timeline-card:hover .timeline-photo-frame img {
+      transform: scale(1.03);
+    }
+
+    /* Bespoke memory visual scenes */
+    .memory-scene {
+      position: relative;
+      height: 256px;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      border: 1px solid rgba(223, 184, 112, 0.3);
+      background: radial-gradient(circle at 50% 35%, rgba(75, 21, 40, 0.64), rgba(13, 5, 9, 0.96));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: var(--shadow-deep);
+      transition: transform 0.55s var(--ease-silk), border-color 0.4s ease;
+    }
+
+    .timeline-item:hover .memory-scene {
+      transform: translateY(-4px) scale(1.015);
+      border-color: var(--border-gold-strong);
+    }
+
+    .scene-caption {
+      position: absolute;
+      bottom: 14px;
+      left: 18px;
+      right: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: var(--font-sans);
+      font-size: 0.72rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: rgba(243, 220, 171, 0.8);
+      pointer-events: none;
+    }
+
+    .scene-rain {
+      background:
+        radial-gradient(ellipse 80% 60% at 50% 10%, rgba(92, 108, 138, 0.28), transparent 60%),
+        linear-gradient(180deg, #10121c 0%, #240f1b 70%, #12060c 100%);
+    }
+
+    .rain-drop-mini {
+      position: absolute;
+      top: -40px;
+      width: 1.5px;
+      height: 30px;
+      background: linear-gradient(180deg, transparent, rgba(225, 232, 248, 0.6));
+      animation: mini-rain linear infinite;
+      will-change: transform, opacity;
+    }
+
+    @keyframes mini-rain {
+      0% { transform: translate3d(0, -20px, 0); opacity: 0; }
+      18% { opacity: 0.88; }
+      85% { opacity: 0.65; }
+      100% { transform: translate3d(-16px, 296px, 0); opacity: 0; }
+    }
+
+    .rain-ripple {
+      position: absolute;
+      bottom: 44px;
+      width: 48px;
+      height: 12px;
+      border: 1px solid rgba(245, 198, 210, 0.4);
+      border-radius: 50%;
+      animation: ripple-out 3.2s var(--ease-silk) infinite;
+    }
+
+    @keyframes ripple-out {
+      0% { transform: scale(0.3); opacity: 0.8; }
+      100% { transform: scale(2.6); opacity: 0; }
+    }
+
+    .viewfinder-corner {
+      position: absolute;
+      width: 22px;
+      height: 22px;
+      border-color: rgba(243, 220, 171, 0.58);
+      border-style: solid;
+      pointer-events: none;
+    }
+    .vf-tl { top: 20px; left: 20px; border-width: 1.5px 0 0 1.5px; }
+    .vf-tr { top: 20px; right: 20px; border-width: 1.5px 1.5px 0 0; }
+    .vf-bl { bottom: 42px; left: 20px; border-width: 0 0 1.5px 1.5px; }
+    .vf-br { bottom: 42px; right: 20px; border-width: 0 1.5px 1.5px 0; }
+
+    .rec-indicator {
+      position: absolute;
+      top: 24px;
+      left: 34px;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-family: var(--font-sans);
+      font-size: 0.68rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--rose-soft);
+    }
+
+    .rec-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #e96a7e;
+      box-shadow: 0 0 10px rgba(233, 106, 126, 0.85);
+      animation: rec-blink 1.5s ease-in-out infinite;
+    }
+
+    @keyframes rec-blink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.28; }
+    }
+
+    .scene-chat {
+      background:
+        radial-gradient(circle at 28% 36%, rgba(82, 34, 72, 0.48), transparent 55%),
+        radial-gradient(circle at 75% 65%, rgba(75, 21, 40, 0.52), transparent 58%),
+        #150812;
+    }
+
+    .chat-motif {
+      width: 72%;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .chat-pill {
+      height: 28px;
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 0 14px;
+      border: 1px solid rgba(245, 198, 210, 0.28);
+      animation: chat-float 4.4s ease-in-out infinite;
+    }
+
+    .chat-pill.left {
+      align-self: flex-start;
+      width: 62%;
+      background: rgba(58, 22, 42, 0.74);
+      border-bottom-left-radius: 4px;
+    }
+
+    .chat-pill.right {
+      align-self: flex-end;
+      width: 56%;
+      background: linear-gradient(135deg, rgba(169, 125, 60, 0.36), rgba(112, 31, 56, 0.58));
+      border-color: rgba(223, 184, 112, 0.42);
+      border-bottom-right-radius: 4px;
+      animation-delay: 1s;
+    }
+
+    .chat-pill.small {
+      width: 40%;
+      animation-delay: 2s;
+    }
+
+    .chat-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--rose-soft);
+      opacity: 0.78;
+    }
+
+    .chat-line-bar {
+      height: 4px;
+      flex: 1;
+      border-radius: 99px;
+      background: rgba(249, 239, 242, 0.28);
+    }
+
+    @keyframes chat-float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-5px); }
+    }
+
+    .scene-svg-art {
+      width: 100%;
+      height: 100%;
+      max-width: 340px;
+      max-height: 220px;
+      margin-bottom: 18px;
+    }
+
+    .soft-pulse {
+      animation: soft-pulse 4.5s ease-in-out infinite;
+      transform-origin: center;
+    }
+
+    @keyframes soft-pulse {
+      0%, 100% { transform: scale(1); opacity: 0.92; }
+      50% { transform: scale(1.045); opacity: 1; }
+    }
+
+    /* =====================================================================
+       D. CAMPUS MEMORIES
+    ===================================================================== */
+    .campus-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 26px;
+      margin-bottom: 52px;
+    }
+
+    .campus-card {
+      padding: 34px 30px;
+      border-radius: var(--radius-lg);
+      background:
+        radial-gradient(circle at 100% 0%, rgba(128, 34, 62, 0.28), transparent 55%),
+        linear-gradient(180deg, rgba(35, 11, 22, 0.94), rgba(18, 6, 12, 0.96));
+      border: 1px solid var(--border-gold);
+      box-shadow: var(--shadow-deep);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      transition: transform 0.45s var(--ease-silk), border-color 0.35s ease, box-shadow 0.4s ease;
+    }
+
+    .campus-card:hover {
+      transform: translateY(-6px);
+      border-color: var(--border-gold-strong);
+      box-shadow: var(--shadow-deep), var(--shadow-glow);
+    }
+
+    .campus-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .campus-tag {
+      font-family: var(--font-sans);
+      font-size: 0.72rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    .campus-date {
+      font-family: var(--font-sans);
+      font-size: 0.76rem;
+      color: var(--rose-muted);
+      letter-spacing: 0.08em;
+    }
+
+    .campus-title {
+      font-family: var(--font-serif);
+      font-size: 1.8rem;
+      color: var(--rose-soft);
+      line-height: 1.25;
+    }
+
+    .campus-body {
+      font-family: var(--font-bn-serif);
+      font-size: 1.05rem;
+      color: var(--text-soft);
+      line-height: 1.92;
+    }
+
+    .campus-placeholders-title {
+      text-align: center;
+      font-family: var(--font-bn-serif);
+      font-size: 1.48rem;
+      color: var(--gold-light);
+      margin-bottom: 10px;
+    }
+
+    .campus-placeholders-note {
+      text-align: center;
+      font-family: var(--font-bn-sans);
+      font-size: 0.96rem;
+      color: var(--text-muted);
+      margin-bottom: 26px;
+    }
+
+    .placeholder-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .placeholder-card {
+      padding: 28px 22px;
+      border-radius: var(--radius-md);
+      border: 1px dashed rgba(223, 184, 112, 0.36);
+      background: rgba(24, 8, 15, 0.56);
+      text-align: center;
+      transition: border-color 0.35s ease, background 0.35s ease, transform 0.4s var(--ease-silk);
+    }
+
+    .placeholder-card:hover {
+      border-color: var(--gold);
+      background: rgba(38, 13, 24, 0.72);
+      transform: translateY(-4px);
+    }
+
+    .placeholder-icon {
+      width: 40px;
+      height: 40px;
+      margin: 0 auto 12px;
+      border-radius: 50%;
+      border: 1px solid rgba(223, 184, 112, 0.34);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--gold);
+      transition: transform 0.45s var(--ease-spring);
+    }
+
+    .placeholder-card:hover .placeholder-icon {
+      transform: rotate(90deg) scale(1.08);
+    }
+
+    .placeholder-label {
+      font-family: var(--font-bn-serif);
+      font-size: 1.24rem;
+      color: var(--rose-soft);
+      margin-bottom: 8px;
+    }
+
+    .placeholder-desc {
+      font-family: var(--font-bn-sans);
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      line-height: 1.75;
+    }
+
+    /* =====================================================================
+       E. PERSONAL LOVE LETTER (3D Unsealing Envelope)
+    ===================================================================== */
+    .letter-stage {
+      max-width: 790px;
+      margin: 0 auto;
+      perspective: 1200px;
+    }
+
+    .envelope-shell {
+      position: relative;
+      border-radius: var(--radius-lg);
+      padding: 54px 34px;
+      text-align: center;
+      background:
+        radial-gradient(circle at 50% 20%, rgba(102, 26, 51, 0.48), transparent 65%),
+        linear-gradient(160deg, #2b0c19 0%, #17060e 100%);
+      border: 1px solid var(--border-gold);
+      box-shadow: var(--shadow-deep);
+      cursor: pointer;
+      transition: transform 0.55s var(--ease-silk), border-color 0.4s ease, opacity 0.55s ease;
+      overflow: hidden;
+    }
+
+    .envelope-shell:hover {
+      transform: translateY(-5px);
+      border-color: var(--border-gold-strong);
+      box-shadow: var(--shadow-deep), var(--shadow-glow);
+    }
+
+    .envelope-flap-line {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 118px;
+      background: linear-gradient(180deg, rgba(84, 22, 43, 0.65), rgba(44, 12, 24, 0.15));
+      clip-path: polygon(0 0, 50% 90%, 100% 0);
+      border-bottom: 1px solid rgba(223, 184, 112, 0.28);
+      pointer-events: none;
+      transform-origin: top center;
+      transition: transform 0.72s var(--ease-silk), opacity 0.55s ease;
+    }
+
+    .envelope-shell.is-opening .envelope-flap-line {
+      transform: rotateX(165deg);
+      opacity: 0.2;
+    }
+
+    .envelope-shell.is-opening .wax-seal {
+      transform: scale(1.22);
+      opacity: 0;
+    }
+
+    .envelope-shell.is-hidden {
+      display: none;
+    }
+
+    .wax-seal {
+      position: relative;
+      z-index: 2;
+      width: 82px;
+      height: 82px;
+      margin: 22px auto 20px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #ab324a, #631224 68%, #3c0a16 100%);
+      border: 2px solid rgba(223, 184, 112, 0.68);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.56), inset 0 2px 6px rgba(255, 210, 220, 0.28);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-serif);
+      font-size: 1.2rem;
+      letter-spacing: 0.06em;
+      color: var(--gold-light);
+      transition: transform 0.45s var(--ease-spring), box-shadow 0.4s ease, opacity 0.45s ease;
+    }
+
+    .envelope-shell:hover .wax-seal {
+      transform: scale(1.09);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.62), 0 0 28px rgba(223, 184, 112, 0.28);
+    }
+
+    .envelope-to {
+      position: relative;
+      z-index: 2;
+      font-family: var(--font-script);
+      font-size: 2.35rem;
+      color: var(--rose-soft);
+      margin-bottom: 6px;
+    }
+
+    .envelope-hint {
+      position: relative;
+      z-index: 2;
+      font-family: var(--font-bn-sans);
+      font-size: 0.94rem;
+      color: var(--gold-light);
+      letter-spacing: 0.02em;
+    }
+
+    .letter-paper {
+      display: none;
+      position: relative;
+      padding: 56px 48px;
+      border-radius: var(--radius-lg);
+      background:
+        radial-gradient(circle at 12% 8%, rgba(223, 184, 112, 0.08), transparent 45%),
+        radial-gradient(circle at 88% 92%, rgba(232, 156, 176, 0.08), transparent 48%),
+        linear-gradient(180deg, #270e19 0%, #1c0811 100%);
+      border: 1px solid rgba(223, 184, 112, 0.44);
+      box-shadow: var(--shadow-deep), inset 0 0 0 1px rgba(245, 198, 210, 0.06);
+    }
+
+    .letter-paper.is-open {
+      display: block;
+      animation: letter-unfold 0.95s var(--ease-silk) both;
+    }
+
+    @keyframes letter-unfold {
+      from { opacity: 0; transform: translate3d(0, 34px, 0) scale(0.96); filter: blur(6px); }
+      to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); filter: blur(0); }
+    }
+
+    .letter-top-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding-bottom: 22px;
+      margin-bottom: 28px;
+      border-bottom: 1px solid rgba(223, 184, 112, 0.22);
+      font-family: var(--font-bn-sans);
+      font-size: 0.85rem;
+      color: var(--gold);
+    }
+
+    .letter-salutation {
+      font-family: var(--font-bn-serif);
+      font-size: 2rem;
+      font-weight: 600;
+      color: var(--rose-soft);
+      margin-bottom: 24px;
+    }
+
+    .letter-body p {
+      font-family: var(--font-bn-serif);
+      font-size: 1.18rem;
+      line-height: 2.02;
+      color: #f5e5eb;
+      margin-bottom: 22px;
+      opacity: 0;
+      transform: translate3d(0, 14px, 0);
+      transition: opacity 0.85s var(--ease-silk), transform 0.85s var(--ease-silk);
+    }
+
+    .letter-paper.is-open .letter-body p.is-in {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+    }
+
+    .letter-signature {
+      margin-top: 34px;
+      padding-top: 24px;
+      border-top: 1px solid rgba(223, 184, 112, 0.2);
+      text-align: right;
+    }
+
+    .letter-sign-line {
+      font-family: var(--font-bn-serif);
+      font-size: 1rem;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .letter-sign-name {
+      font-family: var(--font-bn-serif);
+      font-size: 1.75rem;
+      font-weight: 600;
+      color: var(--gold-light);
+    }
+
+    .letter-controls {
+      margin-top: 30px;
+      text-align: center;
+    }
+
+    /* =====================================================================
+       F. EVERY VERSION OF YOU
+    ===================================================================== */
+    .personality-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .personality-card {
+      position: relative;
+      overflow: hidden;
+      padding: 30px 20px;
+      border-radius: var(--radius-md);
+      background: linear-gradient(165deg, rgba(44, 14, 26, 0.9), rgba(18, 6, 12, 0.95));
+      border: 1px solid var(--border-gold);
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      transition: transform 0.45s var(--ease-silk), border-color 0.35s ease, box-shadow 0.4s ease;
+    }
+
+    .personality-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 50% 0%, rgba(245, 198, 210, 0.14), transparent 62%);
+      opacity: 0;
+      transition: opacity 0.45s ease;
+      pointer-events: none;
+    }
+
+    .personality-card:hover {
+      transform: translateY(-7px);
+      border-color: var(--rose-blush);
+      box-shadow: var(--shadow-deep), 0 0 32px rgba(232, 156, 176, 0.18);
+    }
+
+    .personality-card:hover::before {
+      opacity: 1;
+    }
+
+    .personality-emblem {
+      position: relative;
+      z-index: 1;
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      background: rgba(223, 184, 112, 0.08);
+      border: 1px solid rgba(223, 184, 112, 0.34);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--gold-light);
+      transition: transform 0.45s var(--ease-spring), background 0.35s ease, color 0.35s ease;
+    }
+
+    .personality-card:hover .personality-emblem {
+      transform: scale(1.12) rotate(6deg);
+      background: rgba(232, 156, 176, 0.16);
+      color: var(--rose-soft);
+    }
+
+    .personality-name {
+      position: relative;
+      z-index: 1;
+      font-family: var(--font-serif);
+      font-size: 1.34rem;
+      font-weight: 600;
+      color: var(--text-main);
+    }
+
+    .personality-tap {
+      position: relative;
+      z-index: 1;
+      font-family: var(--font-bn-sans);
+      font-size: 0.8rem;
+      color: var(--gold);
+    }
+
+    /* =====================================================================
+       G. OPEN WHEN LETTERS
+    ===================================================================== */
+    .open-when-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 22px;
+    }
+
+    .mini-envelope {
+      position: relative;
+      padding: 36px 24px 28px;
+      border-radius: var(--radius-md);
+      background: linear-gradient(160deg, rgba(49, 15, 29, 0.93), rgba(22, 8, 15, 0.97));
+      border: 1px solid var(--border-gold);
+      text-align: center;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.44);
+      overflow: hidden;
+      transition: transform 0.45s var(--ease-silk), border-color 0.35s ease, box-shadow 0.42s ease;
+    }
+
+    .mini-envelope::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 54px;
+      background: rgba(84, 23, 44, 0.48);
+      clip-path: polygon(0 0, 50% 90%, 100% 0);
+      border-bottom: 1px solid rgba(223, 184, 112, 0.24);
+      pointer-events: none;
+      transform-origin: top center;
+      transition: transform 0.55s var(--ease-silk);
+    }
+
+    .mini-envelope:hover {
+      transform: translateY(-7px);
+      border-color: var(--gold);
+      box-shadow: var(--shadow-deep), 0 0 30px rgba(223, 184, 112, 0.16);
+    }
+
+    .mini-envelope:hover::before {
+      transform: scaleY(0.84);
+    }
+
+    .mini-seal {
+      position: relative;
+      z-index: 2;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      margin: 4px auto 16px;
+      background: radial-gradient(circle at 32% 30%, #9b2a44, #520f1f 70%);
+      border: 1.5px solid rgba(223, 184, 112, 0.62);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--gold-light);
+      font-size: 0.74rem;
+      transition: transform 0.45s var(--ease-spring), background 0.35s ease;
+    }
+
+    .mini-envelope:hover .mini-seal {
+      transform: scale(1.14);
+    }
+
+    .mini-envelope.is-opened .mini-seal {
+      background: radial-gradient(circle at 32% 30%, #b9893e, #6f4e1d 70%);
+      color: #fff4df;
+    }
+
+    .mini-envelope-title {
+      font-family: var(--font-script);
+      font-size: 1.58rem;
+      line-height: 1.24;
+      color: var(--rose-soft);
+      margin-bottom: 10px;
+      display: block;
+    }
+
+    .mini-envelope-bn {
+      font-family: var(--font-bn-sans);
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+      display: block;
+    }
+
+    .mini-envelope-status {
+      font-family: var(--font-bn-sans);
+      font-size: 0.8rem;
+      color: var(--gold);
+      display: block;
+    }
+
+    @media (min-width: 901px) {
+      .open-when-grid .mini-envelope:last-child:nth-child(3n + 1) {
+        grid-column: 2;
+      }
+    }
+
+    /* =====================================================================
+       H. OUR PROMISES
+    ===================================================================== */
+    .promises-toolbar {
+      text-align: center;
+      margin-bottom: 32px;
+    }
+
+    .promises-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .promise-card {
+      position: relative;
+      border-radius: var(--radius-md);
+      background: linear-gradient(165deg, rgba(40, 12, 24, 0.92), rgba(18, 6, 12, 0.96));
+      border: 1px solid var(--border-gold);
+      padding: 26px 22px;
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      transition: transform 0.42s var(--ease-silk), border-color 0.35s ease, box-shadow 0.4s ease;
+    }
+
+    .promise-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--border-gold-strong);
+    }
+
+    .promise-card.is-open {
+      background:
+        radial-gradient(circle at 0% 0%, rgba(130, 34, 62, 0.3), transparent 60%),
+        linear-gradient(165deg, rgba(48, 15, 29, 0.96), rgba(22, 8, 14, 0.98));
+      border-color: var(--gold);
+      box-shadow: var(--shadow-glow);
+    }
+
+    .promise-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .promise-roman {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 1.08rem;
+      color: var(--gold);
+    }
+
+    .promise-toggle-icon {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      border: 1px solid rgba(223, 184, 112, 0.36);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      color: var(--gold-light);
+      transition: transform 0.45s var(--ease-spring), background 0.3s ease;
+    }
+
+    .promise-card.is-open .promise-toggle-icon {
+      transform: rotate(45deg);
+      background: rgba(223, 184, 112, 0.14);
+    }
+
+    .promise-title {
+      font-family: var(--font-serif);
+      font-size: 1.38rem;
+      font-weight: 600;
+      color: var(--rose-soft);
+      line-height: 1.25;
+    }
+
+    .promise-short {
+      font-family: var(--font-bn-sans);
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+
+    .promise-body-wrap {
+      display: grid;
+      grid-template-rows: 0fr;
+      opacity: 0;
+      transition: grid-template-rows 0.52s var(--ease-silk), opacity 0.42s ease;
+    }
+
+    .promise-card.is-open .promise-body-wrap {
+      grid-template-rows: 1fr;
+      opacity: 1;
+    }
+
+    .promise-body-inner {
+      overflow: hidden;
+    }
+
+    .promise-body {
+      padding-top: 12px;
+      margin-top: 6px;
+      border-top: 1px solid rgba(223, 184, 112, 0.2);
+      font-family: var(--font-bn-serif);
+      font-size: 0.98rem;
+      line-height: 1.88;
+      color: var(--text-soft);
+    }
+
+    /* =====================================================================
+       I. A COLLECTION OF LITTLE THINGS (Interactive Constellation)
+    ===================================================================== */
+    .constellation-panel {
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border-gold);
+      background: radial-gradient(ellipse 80% 70% at 50% 45%, rgba(78, 22, 43, 0.46), rgba(11, 4, 8, 0.96) 76%);
+      box-shadow: var(--shadow-deep);
+      overflow: hidden;
+    }
+
+    .constellation-status-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 16px 24px;
+      border-bottom: 1px solid rgba(223, 184, 112, 0.16);
+      font-family: var(--font-bn-sans);
+      font-size: 0.88rem;
+      color: var(--gold-light);
+      flex-wrap: wrap;
+    }
+
+    .constellation-sky {
+      position: relative;
+      height: 390px;
+      width: 100%;
+      overflow: hidden;
+    }
+
+    .constellation-lines {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+
+    .constellation-line-anim {
+      stroke-dasharray: 100;
+      stroke-dashoffset: 100;
+      animation: draw-line 1.1s var(--ease-silk) forwards;
+    }
+
+    @keyframes draw-line {
+      to { stroke-dashoffset: 0; }
+    }
+
+    .constellation-node {
+      position: absolute;
+      transform: translate(-50%, -50%);
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--gold-light);
+      transition: transform 0.4s var(--ease-spring);
+      z-index: 3;
+    }
+
+    .constellation-node::before {
+      content: "";
+      position: absolute;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(245, 198, 210, 0.54), transparent 72%);
+      animation: star-twinkle 3.4s ease-in-out infinite;
+    }
+
+    .constellation-node::after {
+      content: "";
+      position: absolute;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 1px solid rgba(245, 198, 210, 0.55);
+      opacity: 0;
+      transform: scale(0.4);
+      pointer-events: none;
+    }
+
+    .constellation-node.is-ping::after {
+      animation: node-ring 0.85s var(--ease-silk);
+    }
+
+    @keyframes node-ring {
+      0% { opacity: 0.9; transform: scale(0.4); }
+      100% { opacity: 0; transform: scale(1.65); }
+    }
+
+    .constellation-node svg {
+      position: relative;
+      z-index: 2;
+      width: 22px;
+      height: 22px;
+      filter: drop-shadow(0 0 8px rgba(223, 184, 112, 0.6));
+      transition: transform 0.35s var(--ease-spring), color 0.3s ease;
+    }
+
+    .constellation-node:hover {
+      transform: translate(-50%, -50%) scale(1.24);
+    }
+
+    .constellation-node.is-found {
+      color: var(--rose-soft);
+    }
+
+    .constellation-node.is-active svg {
+      transform: scale(1.32);
+      color: #fff2d6;
+      filter: drop-shadow(0 0 16px rgba(245, 198, 210, 0.95));
+    }
+
+    @keyframes star-twinkle {
+      0%, 100% { transform: scale(1); opacity: 0.45; }
+      50% { transform: scale(1.95); opacity: 0.92; }
+    }
+
+    .constellation-display {
+      padding: 28px 30px 34px;
+      border-top: 1px solid rgba(223, 184, 112, 0.16);
+      background: rgba(15, 5, 10, 0.74);
+      text-align: center;
+      min-height: 136px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .constellation-msg-title {
+      font-family: var(--font-bn-sans);
+      font-size: 0.86rem;
+      color: var(--gold);
+    }
+
+    .constellation-msg-text {
+      font-family: var(--font-bn-serif);
+      font-size: clamp(1.16rem, 2.4vw, 1.42rem);
+      color: var(--text-main);
+      max-width: 660px;
+      line-height: 1.85;
+      transition: opacity 0.35s ease, transform 0.4s var(--ease-silk);
+    }
+
+    .constellation-msg-text.is-switching {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+
+    /* =====================================================================
+       J. NEW YEAR SURPRISE
+    ===================================================================== */
+    .surprise-section {
+      text-align: center;
+      padding: 112px 22px 124px;
+    }
+
+    .surprise-box {
+      position: relative;
+      max-width: 790px;
+      margin: 0 auto;
+      padding: 62px 36px;
+      border-radius: var(--radius-lg);
+      background:
+        radial-gradient(circle at 50% 0%, rgba(132, 34, 62, 0.4), transparent 58%),
+        linear-gradient(180deg, rgba(32, 10, 20, 0.95), rgba(15, 5, 10, 0.97));
+      border: 1px solid var(--border-gold);
+      box-shadow: var(--shadow-deep);
+      overflow: hidden;
+    }
+
+    .surprise-pre {
+      position: relative;
+      z-index: 2;
+      transition: opacity 0.55s ease, transform 0.55s var(--ease-silk);
+    }
+
+    .surprise-btn {
+      margin-top: 28px;
+      padding: 17px 38px;
+      font-size: 0.9rem;
+    }
+
+    .surprise-reveal {
+      display: none;
+      position: relative;
+      z-index: 2;
+    }
+
+    .surprise-reveal.is-open {
+      display: block;
+      animation: letter-unfold 1.1s var(--ease-silk) both;
+    }
+
+    .i-choose-you {
+      font-family: var(--font-script);
+      font-size: clamp(3.25rem, 8.8vw, 5.4rem);
+      line-height: 1.05;
+      background: linear-gradient(120deg, #fae8ee 15%, #f5c6d2 50%, #efd291 92%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      margin-bottom: 24px;
+      animation: shimmer-text 4s ease-in-out infinite alternate;
+    }
+
+    @keyframes shimmer-text {
+      0% { filter: drop-shadow(0 0 12px rgba(245, 198, 210, 0.16)); }
+      100% { filter: drop-shadow(0 0 26px rgba(223, 184, 112, 0.34)); }
+    }
+
+    .surprise-message {
+      font-family: var(--font-bn-serif);
+      font-size: 1.18rem;
+      line-height: 2;
+      color: var(--text-soft);
+      max-width: 640px;
+      margin: 0 auto 32px;
+    }
+
+    .surprise-closing {
+      padding-top: 26px;
+      border-top: 1px solid rgba(223, 184, 112, 0.26);
+      max-width: 580px;
+      margin: 0 auto;
+    }
+
+    .closing-happy {
+      font-family: var(--font-serif);
+      font-size: clamp(1.5rem, 3.2vw, 2.05rem);
+      font-weight: 600;
+      color: var(--gold-light);
+      margin-bottom: 10px;
+    }
+
+    .closing-line {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 1.2rem;
+      color: var(--rose-soft);
+      margin-bottom: 18px;
+      line-height: 1.65;
+    }
+
+    .closing-signature {
+      font-family: var(--font-script);
+      font-size: 2.3rem;
+      color: var(--text-main);
+    }
+
+    .surprise-actions {
+      margin-top: 32px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    /* Footer */
+    .site-footer {
+      text-align: center;
+      padding: 36px 22px 76px;
+      border-top: 1px solid rgba(223, 184, 112, 0.14);
+      font-family: var(--font-bn-sans);
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .site-footer strong {
+      font-family: var(--font-serif);
+      font-weight: 500;
+      font-size: 1.05rem;
+      color: var(--rose-soft);
+    }
+
+    /* =====================================================================
+       SHARED READER MODAL (Smooth Crossfade Navigation)
+    ===================================================================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 95;
+      background: rgba(8, 2, 5, 0.84);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 0.42s var(--ease-silk), visibility 0.42s ease;
+    }
+
+    .modal-backdrop.is-open {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+    }
+
+    .modal-dialog {
+      position: relative;
+      width: 100%;
+      max-width: 620px;
+      max-height: 86vh;
+      overflow-y: auto;
+      padding: 46px 38px 34px;
+      border-radius: var(--radius-lg);
+      background:
+        radial-gradient(circle at 50% 0%, rgba(114, 30, 56, 0.38), transparent 55%),
+        linear-gradient(180deg, #270e19 0%, #17060e 100%);
+      border: 1px solid var(--border-gold-strong);
+      box-shadow: 0 32px 96px rgba(0, 0, 0, 0.74);
+      transform: translate3d(0, 26px, 0) scale(0.95);
+      filter: blur(4px);
+      transition: transform 0.52s var(--ease-silk), filter 0.48s var(--ease-silk);
+    }
+
+    .modal-backdrop.is-open .modal-dialog {
+      transform: translate3d(0, 0, 0) scale(1);
+      filter: blur(0);
+    }
+
+    .modal-content-fade {
+      transition: opacity 0.28s ease, transform 0.32s var(--ease-silk);
+    }
+
+    .modal-content-fade.is-switching {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1px solid rgba(223, 184, 112, 0.34);
+      color: var(--gold-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.25rem;
+      line-height: 1;
+      transition: background 0.3s ease, border-color 0.3s ease, transform 0.35s var(--ease-spring);
+    }
+
+    .modal-close:hover {
+      background: rgba(223, 184, 112, 0.16);
+      border-color: var(--gold);
+      transform: rotate(90deg);
+    }
+
+    .modal-eyebrow {
+      font-family: var(--font-sans);
+      font-size: 0.72rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 10px;
+      text-align: center;
+    }
+
+    .modal-title {
+      font-family: var(--font-script);
+      font-size: clamp(2.15rem, 5vw, 2.85rem);
+      color: var(--rose-soft);
+      text-align: center;
+      line-height: 1.15;
+      margin-bottom: 6px;
+    }
+
+    .modal-subtitle-bn {
+      font-family: var(--font-bn-serif);
+      font-size: 1rem;
+      color: var(--gold-light);
+      text-align: center;
+      margin-bottom: 22px;
+    }
+
+    .modal-body p {
+      font-family: var(--font-bn-serif);
+      font-size: 1.14rem;
+      line-height: 1.98;
+      color: #f4e5eb;
+      margin-bottom: 16px;
+    }
+
+    .modal-sign {
+      text-align: right;
+      font-family: var(--font-bn-serif);
+      font-size: 1.3rem;
+      font-weight: 600;
+      color: var(--gold-light);
+      margin-top: 22px;
+    }
+
+    .modal-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 26px;
+      padding-top: 18px;
+      border-top: 1px solid rgba(223, 184, 112, 0.18);
+    }
+
+    /* Toast banner */
+    .celebration-banner {
+      position: fixed;
+      top: 84px;
+      left: 50%;
+      transform: translate3d(-50%, -20px, 0);
+      z-index: 96;
+      padding: 12px 24px;
+      border-radius: 999px;
+      background: rgba(34, 11, 22, 0.96);
+      border: 1px solid var(--gold);
+      color: var(--gold-light);
+      font-family: var(--font-bn-sans);
+      font-size: 0.9rem;
+      box-shadow: var(--shadow-deep);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.45s ease, transform 0.52s var(--ease-silk);
+      white-space: nowrap;
+      max-width: 92vw;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .celebration-banner.is-visible {
+      opacity: 1;
+      transform: translate3d(-50%, 0, 0);
+    }
+
+    /* =====================================================================
+       RESPONSIVE BREAKPOINTS
+    ===================================================================== */
+    @media (max-width: 980px) {
+      .nav-links { display: none; }
+      .nav-menu-btn { display: inline-flex; }
+
+      .personality-grid,
+      .promises-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .open-when-grid,
+      .placeholder-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 820px) {
+      .timeline-spine,
+      .timeline-spine-fill {
+        left: 20px;
+      }
+
+      .timeline-item {
+        grid-template-columns: 1fr;
+        gap: 20px;
+        padding-left: 48px;
+        margin-bottom: 52px;
+      }
+
+      .timeline-item:nth-child(odd) .timeline-card-col,
+      .timeline-item:nth-child(odd) .timeline-visual-col {
+        order: initial;
+      }
+
+      .timeline-node {
+        left: 20px;
+        top: 38px;
+      }
+
+      .campus-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .story-section { padding: 78px 16px; }
+      .lock-card { padding: 38px 20px 30px; }
+      .countdown-grid { gap: 8px; }
+      .countdown-box { padding: 14px 4px 12px; }
+      .secret-input-row { flex-direction: column; }
+      .timeline-item { padding-left: 38px; }
+      .timeline-card { padding: 24px 20px; }
+      .memory-scene { height: 220px; }
+      .letter-paper { padding: 34px 22px; }
+      .letter-body p { font-size: 1.08rem; }
+      .open-when-grid, .placeholder-grid { grid-template-columns: 1fr; }
+      .constellation-sky { height: 360px; }
+      .surprise-box { padding: 42px 20px; }
+      .modal-dialog { padding: 36px 22px 26px; }
+      .music-control:hover .music-volume-wrap { width: 0; opacity: 0; }
+      .music-control { right: 12px; bottom: 12px; padding: 7px 12px 7px 9px; }
+      .preview-badge { left: 12px; bottom: 12px; padding: 7px 12px; }
+    }
+
+    @media (max-width: 400px) {
+      .personality-grid,
+      .promises-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+      html { scroll-behavior: auto; }
+    }
+  </style>
+</head>
+<body class="is-locked">
+
+  <!-- Background Song (keep bg-music.mp3 in the same folder as index.html) -->
+  <audio id="bg-music" preload="auto" loop></audio>
+
+  <!-- Ambient drifting stars & hearts -->
+  <canvas id="ambient-canvas" aria-hidden="true"></canvas>
+
+  <!-- Celebration fireworks layer -->
+  <canvas id="fireworks-canvas" aria-hidden="true"></canvas>
+
+  <!-- Top reading progress ribbon -->
+  <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+
+  <!-- Smooth notification banner -->
+  <div class="celebration-banner" id="celebration-banner" role="status" aria-live="polite"></div>
+
+  <!-- Floating background music control -->
+  <div class="music-control" id="music-control">
+    <button type="button" class="music-toggle-btn" id="music-toggle-btn" aria-label="Play or pause background music" aria-pressed="false">
+      <span class="eq-bars" aria-hidden="true">
+        <span class="eq-bar"></span>
+        <span class="eq-bar"></span>
+        <span class="eq-bar"></span>
+        <span class="eq-bar"></span>
+      </span>
+      <span class="music-label-text" id="music-label-text">গান চালাও</span>
+    </button>
+    <div class="music-volume-wrap">
+      <label for="music-volume" class="sr-only">Volume</label>
+      <input type="range" id="music-volume" class="music-volume" min="0" max="1" step="0.05" value="0.55" aria-label="Music volume">
+    </div>
+  </div>
+
+  <!-- Preview badge shown only when unlocked before midnight -->
+  <div class="preview-badge" id="preview-badge">
+    <span>Preview Mode</span>
+    <button type="button" id="relock-btn">Lock Again</button>
+  </div>
+
+  <!-- =====================================================================
+       A. NEW YEAR COUNTDOWN LOCK SCREEN
+  ===================================================================== -->
+  <section class="lock-screen" id="lock-screen" aria-label="New Year Countdown Lock Screen">
+    <div class="lock-rain-layer" id="lock-rain-layer" aria-hidden="true"></div>
+
+    <div class="lock-card" id="lock-card">
+      <svg class="corner-ornament tl" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+        <path d="M2 30V6C2 3.8 3.8 2 6 2H30" stroke="#dfb870" stroke-width="1.4"/>
+        <path d="M7 22V10C7 8.3 8.3 7 10 7H22" stroke="#f5c6d2" stroke-width="0.9" stroke-opacity="0.65"/>
+        <circle cx="7" cy="7" r="1.6" fill="#dfb870"/>
+      </svg>
+      <svg class="corner-ornament tr" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+        <path d="M2 30V6C2 3.8 3.8 2 6 2H30" stroke="#dfb870" stroke-width="1.4"/>
+        <path d="M7 22V10C7 8.3 8.3 7 10 7H22" stroke="#f5c6d2" stroke-width="0.9" stroke-opacity="0.65"/>
+        <circle cx="7" cy="7" r="1.6" fill="#dfb870"/>
+      </svg>
+      <svg class="corner-ornament bl" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+        <path d="M2 30V6C2 3.8 3.8 2 6 2H30" stroke="#dfb870" stroke-width="1.4"/>
+        <path d="M7 22V10C7 8.3 8.3 7 10 7H22" stroke="#f5c6d2" stroke-width="0.9" stroke-opacity="0.65"/>
+        <circle cx="7" cy="7" r="1.6" fill="#dfb870"/>
+      </svg>
+      <svg class="corner-ornament br" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+        <path d="M2 30V6C2 3.8 3.8 2 6 2H30" stroke="#dfb870" stroke-width="1.4"/>
+        <path d="M7 22V10C7 8.3 8.3 7 10 7H22" stroke="#f5c6d2" stroke-width="0.9" stroke-opacity="0.65"/>
+        <circle cx="7" cy="7" r="1.6" fill="#dfb870"/>
+      </svg>
+
+      <p class="lock-eyebrow">A Private Keepsake for 2027</p>
+      <h1 class="lock-title">Wait, My Prottu!</h1>
+      <p class="lock-subtitle">A little world of our memories is waiting for you.</p>
+
+      <div class="ornament-divider" aria-hidden="true">
+        <span></span>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M12 21s-7-4.5-9.5-8.5C.6 9.3 2.4 5 6.4 5c2.2 0 3.9 1.2 5.6 3 1.7-1.8 3.4-3 5.6-3 4 0 5.8 4.3 3.9 7.5C19 16.5 12 21 12 21z"/>
+        </svg>
+        <span></span>
+      </div>
+
+      <div class="countdown-grid" role="timer" aria-live="off" aria-label="Countdown to New Year 2027 Bangladesh Time">
+        <div class="countdown-box">
+          <span class="countdown-value" id="cd-days">00</span>
+          <span class="countdown-label">Days</span>
+        </div>
+        <div class="countdown-box">
+          <span class="countdown-value" id="cd-hours">00</span>
+          <span class="countdown-label">Hours</span>
+        </div>
+        <div class="countdown-box">
+          <span class="countdown-value" id="cd-minutes">00</span>
+          <span class="countdown-label">Minutes</span>
+        </div>
+        <div class="countdown-box">
+          <span class="countdown-value" id="cd-seconds">00</span>
+          <span class="countdown-label">Seconds</span>
+        </div>
+      </div>
+
+      <p class="lock-note">
+        ১ জানুয়ারি ২০২৭ রাত ১২টায় বাংলাদেশ সময়ে এই ছোট্ট ডায়েরিটি নিজে থেকেই খুলে যাবে। একটু অপেক্ষা করো, প্রত্তু।
+      </p>
+
+      <div class="lock-secret-area">
+        <button type="button" class="secret-toggle-btn" id="secret-toggle-btn" aria-expanded="false" aria-controls="secret-form-wrap">
+          Secret Preview Access
+        </button>
+        <div class="secret-form-wrap" id="secret-form-wrap">
+          <div class="secret-form-inner">
+            <form class="secret-form" id="secret-form" autocomplete="off">
+              <div class="secret-input-row">
+                <label for="secret-code-input" class="sr-only">Secret access code</label>
+                <input type="password" id="secret-code-input" class="secret-input" placeholder="Enter secret code" aria-label="Enter secret code">
+                <button type="submit" class="secret-submit-btn">Open</button>
+              </div>
+              <p class="secret-feedback" id="secret-feedback" role="alert"></p>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       MAIN STORYBOOK EXPERIENCE
+  ===================================================================== -->
+  <div class="story-app" id="story-app" inert>
+
+    <!-- Sticky minimalist navigation -->
+    <header class="site-nav" id="site-nav">
+      <a href="#intro" class="nav-brand">For Prottu</a>
+      <nav aria-label="Primary navigation">
+        <ul class="nav-links" id="nav-links">
+          <li><a href="#timeline">Timeline</a></li>
+          <li><a href="#campus">Campus</a></li>
+          <li><a href="#letter">Letter</a></li>
+          <li><a href="#personalities">You</a></li>
+          <li><a href="#open-when">Open When</a></li>
+          <li><a href="#promises">Promises</a></li>
+          <li><a href="#little-things">Little Things</a></li>
+          <li><a href="#surprise">Surprise</a></li>
+        </ul>
+      </nav>
+      <button type="button" class="nav-menu-btn" id="nav-menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-drawer">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+          <line x1="4" y1="7" x2="20" y2="7"></line>
+          <line x1="4" y1="12" x2="20" y2="12"></line>
+          <line x1="4" y1="17" x2="20" y2="17"></line>
+        </svg>
+      </button>
+    </header>
+
+    <div class="mobile-drawer" id="mobile-drawer" aria-label="Mobile navigation">
+      <a href="#timeline">Our Timeline</a>
+      <a href="#campus">Campus Memories</a>
+      <a href="#letter">My Letter</a>
+      <a href="#personalities">Every Version of You</a>
+      <a href="#open-when">Open When Letters</a>
+      <a href="#promises">Our Promises</a>
+      <a href="#little-things">Little Things</a>
+      <a href="#surprise">New Year Surprise</a>
+    </div>
+
+    <main>
+      <!-- =================================================================
+           B. CINEMATIC INTRODUCTION
+      ================================================================= -->
+      <section class="hero-section" id="intro">
+        <div class="hero-glow" aria-hidden="true"></div>
+        <div class="hero-inner" id="hero-inner">
+          <p class="hero-chapter-tag hero-step">
+            <span>Our Story</span>
+            <span>&middot;</span>
+            <span>2026 to 2027</span>
+          </p>
+          <h1 class="hero-name hero-step">Prottu...</h1>
+          <p class="hero-question hero-step">Do you remember how our story started?</p>
+          <h2 class="hero-statement hero-step">
+            From a rainy day to a story I want to keep writing.
+          </h2>
+          <p class="hero-intro-copy hero-step">
+            আমি এই ছোট্ট ডিজিটাল ডায়েরিটা শুধু তোমার জন্য বানিয়েছি। আমাদের সত্যিকারের স্মৃতি, ছোট ছোট অনুভূতি, আর ২০২৭ ও সামনের দিনগুলোর জন্য যে স্বপ্নগুলো আমি তোমার সাথে দেখি, তার সবকিছু এখানে যত্ন করে রেখে দিলাম।
+          </p>
+          <div class="hero-actions hero-step">
+            <a href="#timeline" class="btn-gold">আমাদের গল্পে চলো</a>
+            <button type="button" class="btn-outline" id="replay-intro-btn">Replay Opening</button>
+          </div>
+        </div>
+
+        <a href="#timeline" class="scroll-cue" aria-label="Scroll to our timeline">
+          <span>Scroll</span>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M6 9l6 6 6-6"></path>
+          </svg>
+        </a>
+      </section>
+
+      <div class="section-rule"></div>
+
+      <!-- =================================================================
+           C. OUR RELATIONSHIP TIMELINE
+      ================================================================= -->
+      <section class="story-section" id="timeline">
+        <header class="section-header reveal">
+          <span class="section-eyebrow">Chapter One</span>
+          <h2 class="section-title">Our <em>Confirmed</em> Journey</h2>
+          <p class="section-subtitle">
+            এই তারিখগুলো আমার কাছে শুধু ক্যালেন্ডারের কিছু দিন নয়। প্রতিটি দিনের সাথে জড়িয়ে আছে আমাদের সত্যিকারের, মনে গেঁথে থাকা কিছু মুহূর্ত।
+          </p>
+        </header>
+
+        <div class="timeline-wrap" id="timeline-container">
+          <div class="timeline-spine" aria-hidden="true"></div>
+          <div class="timeline-spine-fill" id="timeline-spine-fill" aria-hidden="true"></div>
+          <!-- Populated from STORY_CONFIG.timeline -->
+        </div>
+      </section>
+
+      <div class="section-rule"></div>
+
+      <!-- =================================================================
+           D. CAMPUS MEMORIES
+      ================================================================= -->
+      <section class="story-section" id="campus">
+        <header class="section-header reveal">
+          <span class="section-eyebrow">Chapter Two</span>
+          <h2 class="section-title">Campus <em>Memories</em></h2>
+          <p class="section-subtitle">
+            কলেজ, ক্লাস আর সেমিনারকে ঘিরে আমাদের জমে থাকা সত্যিকারের মুহূর্তগুলো। এখানে শুধু যা সত্যি ঘটেছে, তাই যত্ন করে রাখা হয়েছে।
+          </p>
+        </header>
+
+        <div class="campus-grid" id="campus-confirmed-grid"></div>
+
+        <div class="reveal">
+          <h3 class="campus-placeholders-title">আমাদের আগামী স্মৃতির জন্য খালি পাতা</h3>
+          <p class="campus-placeholders-note">
+            এখানে কোনো বানানো গল্প রাখিনি। ২০২৭ সালে আমরা ক্যাম্পাসে আরও যেসব সত্যিকারের স্মৃতি গড়ব, সেগুলো পরে এখানে যোগ করা হবে।
+          </p>
+          <div class="placeholder-grid" id="campus-placeholders-grid"></div>
+        </div>
+      </section>
+
+      <div class="section-rule"></div>
+
+      <!-- =================================================================
+           E. A PERSONAL LOVE LETTER
+      ================================================================= -->
+      <section class="story-section" id="letter">
+        <header class="section-header reveal">
+          <span class="section-eyebrow">Chapter Three</span>
+          <h2 class="section-title">A Letter <em>From My Heart</em></h2>
+          <p class="section-subtitle">
+            সব কথা হয়তো সবসময় সামনে বসে সহজভাবে বলা হয়ে ওঠে না। তাই মনের সত্যিকারের কথাগুলো এই চিঠিতে লিখে রাখলাম তোমার জন্য।
+          </p>
+        </header>
+
+        <div class="letter-stage reveal">
+          <div class="envelope-shell" id="main-envelope" role="button" tabindex="0" aria-label="Open personal love letter from Tahmid">
+            <div class="envelope-flap-line" aria-hidden="true"></div>
+            <div class="wax-seal" aria-hidden="true">T &amp; P</div>
+            <p class="envelope-to">For My Prottu</p>
+            <p class="envelope-hint">খামটি খুলতে এখানে ক্লিক করো</p>
+          </div>
+
+          <article class="letter-paper" id="letter-paper" aria-label="Love letter from Tahmid to Prottasha">
+            <div class="letter-top-meta">
+              <span>নতুন বছর ২০২৭</span>
+              <span>তাহমিদের মন থেকে, প্রত্তুর জন্য</span>
+            </div>
+            <p class="letter-salutation" id="letter-salutation"></p>
+            <div class="letter-body" id="letter-body"></div>
+            <div class="letter-signature">
+              <p class="letter-sign-line">সবসময় তোমার পাশে থেকে বড় হতে চাওয়া,</p>
+              <p class="letter-sign-name" id="letter-sign-name"></p>
+            </div>
+            <div class="letter-controls">
+              <button type="button" class="btn-outline" id="fold-letter-btn">চিঠিটি ভাঁজ করে রাখো</button>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <div class="section-rule"></div>
+
+      <!-- =================================================================
+           F. INTERACTIVE PERSONALITY SECTION
+      ================================================================= -->
+      <section class="story-section" id="personalities">
+        <header class="section-header reveal">
+          <span class="section-eyebrow">Chapter Four</span>
+          <h2 class="section-title">Every Version of <em>You</em></h2>
+          <p class="section-subtitle">
+            আমি শুধু তোমার একটি রূপ নয়, তোমার হাসি, অভিমান, রাগ, যত্ন আর খামখেয়ালিপনা সবকিছুকেই মন থেকে ভালোবাসি। যেকোনো কার্ডে ক্লিক করে দেখো।
+          </p>
+        </header>
+
+        <div class="personality-grid" id="personality-grid"></div>
+      </section>
+
+      <div class="section-rule"></div>
+
+      <!-- =================================================================
+           G. OPEN WHEN LETTERS
+      ================================================================= -->
+      <section class="story-section" id="open-when">
+        <header class="section-header reveal">
+          <span class="section-eyebrow">Chapter Five</span>
+          <h2 class="section-title">Open When <em>Letters</em></h2>
+          <p class="section-subtitle">
+            যেকোনো দিন তোমার মন যেমন থাকুক, সেই অনুযায়ী একটি খাম খুলে নিও। এখানে কোনো চাপ নেই, আছে শুধু একটু শান্তি আর ভালোবাসা।
+          </p>
+        </header>
+
+        <div class="open-when-grid" id="open-when-grid"></div>
+      </section>
+
+      <div class="section-rule"></div>
+
+      <!-- =================================================================
+           H. OUR PROMISES
+      ================================================================= -->
+      <section class="story-section" id="promises">
+        <header class="section-header reveal">
+          <span class="section-eyebrow">Chapter Six</span>
+          <h2 class="section-title">Our <em>Promises</em></h2>
+          <p class="section-subtitle">
+            আমি অবাস্তব বড় কোনো প্রতিশ্রুতি দিতে চাই না। শুধু সেই কথাগুলোই দিচ্ছি, যেগুলো আমার প্রতিদিনের কাজে ও আচরণে তুমি দেখতে পাবে।
+          </p>
+        </header>
+
+        <div class="promises-toolbar reveal">
+          <button type="button" class="btn-outline" id="toggle-all-promises-btn">সবগুলো প্রতিশ্রুতি দেখো</button>
+        </div>
+
+        <div class="promises-grid" id="promises-grid"></div>
+      </section>
+
+      <div class="section-rule"></div>
+
+      <!-- =================================================================
+           I. A COLLECTION OF LITTLE THINGS
+      ================================================================= -->
+      <section class="story-section" id="little-things">
+        <header class="section-header reveal">
+          <span class="section-eyebrow">Chapter Seven</span>
+          <h2 class="section-title">A Collection of <em>Little Things</em></h2>
+          <p class="section-subtitle">
+            প্রতিটি তারা বা ছোট্ট চিহ্নে লুকিয়ে আছে একটি করে সত্যিকারের ভালোলাগা, যা আমি তোমার মধ্যে খুব পছন্দ করি ও সম্মান করি। ক্লিক করে দেখো।
+          </p>
+        </header>
+
+        <div class="constellation-panel reveal">
+          <div class="constellation-status-bar">
+            <span>যেকোনো উজ্জ্বল তারা বা হৃদয়ে ছুঁয়ে দেখো</span>
+            <span id="constellation-count">০ টি খুঁজে পেয়েছো, মোট ১২ টি</span>
+          </div>
+          <div class="constellation-sky" id="constellation-sky">
+            <svg class="constellation-lines" id="constellation-lines" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"></svg>
+          </div>
+          <div class="constellation-display" aria-live="polite">
+            <p class="constellation-msg-title" id="constellation-msg-title">তোমার প্রথম স্পর্শের অপেক্ষায়</p>
+            <p class="constellation-msg-text" id="constellation-msg-text">
+              এই আকাশের প্রতিটি তারায় তোমার জন্য একটি করে ছোট্ট ভালোলাগার কথা লুকিয়ে আছে, প্রত্তু।
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <div class="section-rule"></div>
+
+      <!-- =================================================================
+           J. NEW YEAR SURPRISE
+      ================================================================= -->
+      <section class="story-section surprise-section" id="surprise">
+        <div class="surprise-box reveal">
+          <div class="surprise-pre" id="surprise-pre">
+            <span class="section-eyebrow">Final Chapter</span>
+            <h2 class="section-title">Before <em>2027</em> Truly Begins</h2>
+            <p class="section-subtitle" style="max-width:540px;margin:0 auto;">
+              আমাদের পুরো পথচলাটা আবার চোখের সামনে ভেসে উঠল। একদম শেষে তোমার জন্য একটি বিশেষ কথা রেখে দিয়েছি।
+            </p>
+            <button type="button" class="btn-gold surprise-btn" id="surprise-btn">
+              Open Your New Year Surprise
+            </button>
+          </div>
+
+          <div class="surprise-reveal" id="surprise-reveal" aria-live="polite">
+            <span class="section-eyebrow">For Today and All Our Tomorrows</span>
+            <h2 class="i-choose-you">I Choose You</h2>
+            <p class="surprise-message" id="surprise-message"></p>
+
+            <div class="surprise-closing">
+              <p class="closing-happy" id="closing-happy"></p>
+              <p class="closing-line" id="closing-line"></p>
+              <p class="closing-signature" id="closing-signature"></p>
+            </div>
+
+            <div class="surprise-actions">
+              <button type="button" class="btn-gold" id="replay-fireworks-btn">আবার আতশবাজি চালাও</button>
+              <a href="#intro" class="btn-outline">শুরুতে ফিরে যাও</a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p><strong>Created with love by Tahmid, for his Prottu.</strong></p>
+      <p style="margin-top:6px;font-size:0.84rem;opacity:0.82;">২০২৬ সালের স্মৃতি আর ২০২৭ সালের আশায় গড়া একটি ছোট্ট ডিজিটাল ডায়েরি।</p>
+    </footer>
+  </div>
+
+  <!-- Shared Reader Modal -->
+  <div class="modal-backdrop" id="reader-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-dialog" id="modal-dialog">
+      <button type="button" class="modal-close" id="modal-close-btn" aria-label="Close message">&times;</button>
+      <div class="modal-content-fade" id="modal-content-fade">
+        <p class="modal-eyebrow" id="modal-eyebrow"></p>
+        <h3 class="modal-title" id="modal-title"></h3>
+        <p class="modal-subtitle-bn" id="modal-subtitle-bn"></p>
+        <div class="modal-body" id="modal-body"></div>
+        <p class="modal-sign" id="modal-sign">তোমার তাহমিদ</p>
+      </div>
+      <div class="modal-nav">
+        <button type="button" class="btn-outline" id="modal-prev-btn">আগেরটি</button>
+        <button type="button" class="btn-outline" id="modal-next-btn">পরেরটি</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* =====================================================================
+       CENTRAL CONFIGURATION — EASY FOR TAHMID TO EDIT LATER
+       Change `secretCode` or `musicUrl` anytime from here.
+       Keep `bg-music.mp3` in the same folder as `index.html`.
+       Add a photo filename/URL inside any timeline item's `photoUrl`.
+    ===================================================================== */
+    const STORY_CONFIG = {
+      secretCode: "TAHMID2027",
+      musicUrl: "bg-music.mp3",
+      unlockTimestamp: "2027-01-01T00:00:00+06:00",
+      couple: {
+        herName: "Ansha Rahman Prottasha",
+        nickname: "প্রত্তু",
+        hisName: "তাহমিদ"
+      },
+
+      timeline: [
+        {
+          id: "first-meeting",
+          date: "10 June 2026",
+          title: "Our First Meeting",
+          sceneType: "rain",
+          sceneLabelLeft: "Rain Recording",
+          sceneLabelRight: "10 June",
+          description: "সেই দিন আমরা প্রথমবার সামনা সামনি দেখা করেছিলাম। বাইরে বৃষ্টি পড়ছিল, আর আমি তখন সেই বৃষ্টির ভিডিও রেকর্ড করছিলাম। তখনও জানতাম না যে এই বৃষ্টির দিনটাই আমার জীবনের সবচেয়ে সুন্দর গল্পের শুরু হবে।",
+          reflection: "বৃষ্টির সেই মুহূর্তটা আমার মনে আজও ছবির মতো ভেসে থাকে। আমাদের প্রথম দেখা হওয়ার দিনটিতে ছিল বৃষ্টি, শান্ত পরিবেশ, আর এক নতুন শুরুর নীরব আনন্দ, যা তখন হয়তো পুরোপুরি বুঝে উঠতে পারিনি।",
+          photoUrl: ""
+        },
+        {
+          id: "first-chat",
+          date: "14 July 2026",
+          title: "Our First Facebook Conversation",
+          sceneType: "chat",
+          sceneLabelLeft: "First Conversation",
+          sceneLabelRight: "14 July",
+          description: "এই দিনেই ফেসবুকে আমাদের প্রথম কথা হয়েছিল। খুব সাধারণ একটি কথোপকথন ছিল, কিন্তু সেই সহজ কথাগুলোই ধীরে ধীরে আমার প্রতিদিনের সবচেয়ে প্রিয় অপেক্ষায় পরিণত হলো।",
+          reflection: "কিছুদিন আগেও যা ছিল শুধু একটি নাম আর একটি দেখা, ১৪ জুলাইয়ের পর থেকে তা আমার প্রতিদিনের খুব আপন অংশ হয়ে উঠল। একটা ছোট্ট কথা কত বড় কিছু শুরু করতে পারে, তুমি তার সবচেয়ে সুন্দর প্রমাণ।",
+          photoUrl: ""
+        },
+        {
+          id: "first-hand",
+          date: "6 August 2026",
+          title: "The First Time I Held Her Hand",
+          sceneType: "hands",
+          sceneLabelLeft: "Economics Seminar",
+          sceneLabelRight: "6 August",
+          description: "সেই দিন আমি প্রথমবার তোমার হাত ধরেছিলাম। আমরা দুজন হাত ধরে একসাথে ইকোনমিক্স সেমিনারে গিয়েছিলাম। আমার কাছে এই স্মৃতিটা চিরকাল খুব বিশেষ আর আপন হয়ে থাকবে।",
+          reflection: "প্রথমবার তোমার হাত ধরার অনুভূতিটা কথায় প্রকাশ করা কঠিন। মনে হয়েছিল আমি আর একা নই, আমার পাশে এমন একজন আছে যার হাত আমি মন থেকে ধরে রাখতে চাই, আর যার সাথে সহজভাবে পথটা চলা যায়।",
+          photoUrl: ""
+        },
+        {
+          id: "proposal",
+          date: "22 August 2026",
+          title: "The Proposal",
+          sceneType: "proposal",
+          sceneLabelLeft: "My Feelings",
+          sceneLabelRight: "22 August",
+          description: "২২ আগস্ট আমি তোমাকে প্রপোজ করেছিলাম আর আমার মনের অনুভূতিগুলো সত্যি সত্যি তোমার সামনে বলেছিলাম। কোনো সাজানো কথা নয়, আমি মন থেকে যা অনুভব করি তাই তোমাকে জানিয়েছিলাম।",
+          reflection: "তোমাকে প্রপোজ করা কোনো হঠাৎ নেওয়া সিদ্ধান্ত ছিল না। তোমার সাথে কথা বলতে বলতে আর তোমাকে চিনতে চিনতে মনের ভেতর যা জমেছিল, সেই সত্যিটাই আমি সাহস করে সেদিন তোমার কাছে তুলে ধরেছিলাম।",
+          photoUrl: ""
+        },
+        {
+          id: "new-chapter",
+          date: "23 August 2026",
+          title: "A New Chapter Begins",
+          sceneType: "history",
+          sceneLabelLeft: "History Seminar",
+          sceneLabelRight: "23 August",
+          description: "সেই দিন তুমি খুব সুন্দর একটি কামিজ পরে হিস্ট্রি সেমিনারে গিয়েছিলে। আমি সবাইকে বলে দিয়েছিলাম যে আমি তোমাকে প্রপোজ করেছি, আর আমরা তখন থেকে অফিসিয়ালি গার্লফ্রেন্ড আর বয়ফ্রেন্ড।",
+          reflection: "হিস্ট্রি সেমিনারের সেই দিনটা সত্যিই আমার কাছে এক নতুন ইতিহাসের শুরুর মতো। সেই সুন্দর কামিজে তোমাকে দেখা আর সবাইকে জানানো যে তুমি আমার, সেই শান্ত আনন্দটা আমি আজও খুব যত্নে মনে রেখেছি।",
+          photoUrl: ""
+        }
+      ],
+
+      campusMemories: [
+        {
+          tag: "Seminar Memory One",
+          date: "6 August 2026",
+          title: "The Economics Seminar",
+          body: "এই সেমিনারের দিনটিতেই আমি প্রথমবার তোমার হাত ধরেছিলাম। আমরা দুজন হাত ধরে একসাথে ইকোনমিক্স সেমিনারে গিয়েছিলাম। সাধারণ একটি দিনের মতো শুরু হলেও, সেই মুহূর্তটা আমার কাছে চিরদিনের জন্য বিশেষ হয়ে গেছে।"
+        },
+        {
+          tag: "Seminar Memory Two",
+          date: "23 August 2026",
+          title: "The History Seminar",
+          body: "২৩ আগস্টের হিস্ট্রি সেমিনারে তুমি খুব সুন্দর একটি কামিজ পরে এসেছিলে। সেই দিন আমি সবাইকে জানিয়ে দিয়েছিলাম যে আমি তোমাকে প্রপোজ করেছি এবং আমরা অফিসিয়ালি গার্লফ্রেন্ড ও বয়ফ্রেন্ড। ক্যাম্পাসের সেই দিনটি আমাদের নতুন অধ্যায়ের শুরু।"
+        }
+      ],
+
+      campusPlaceholders: [
+        {
+          label: "ভবিষ্যতের স্মৃতি এক",
+          desc: "আমাদের পরের কোনো ক্লাস, সেমিনার বা ক্যাম্পাসের সত্যিকারের সুন্দর মুহূর্তের জন্য এই পাতাটি রেখে দেওয়া হলো।"
+        },
+        {
+          label: "ভবিষ্যতের স্মৃতি দুই",
+          desc: "২০২৭ সালে আমরা একসাথে যে নতুন হাসি আর ছবি জমাব, সেই সত্যিকারের গল্পের অপেক্ষায়।"
+        },
+        {
+          label: "ভবিষ্যতের স্মৃতি তিন",
+          desc: "পাতাটি ইচ্ছে করেই খালি রাখা হয়েছে, কারণ আমাদের সেরা গল্পগুলো এখনো একসাথে লেখা বাকি।"
+        }
+      ],
+
+      loveLetter: {
+        salutation: "প্রিয় প্রত্তু,",
+        paragraphs: [
+          "এই চিঠিটা লিখতে বসে ভাবছিলাম ঠিক কোথা থেকে শুরু করব। ২০২৬ সালের মাঝামাঝি সময়ে তুমি এমন সহজ আর আপনভাবে আমার জীবনে চলে এসেছ, যে এখন আমাদের শুরুর দিনগুলো মনে পড়লেই মনটা শান্ত হয়ে যায়।",
+          "১০ জুন ২০২৬ এর কথা তোমার মনে আছে তো? বাইরে বৃষ্টি পড়ছিল, আর আমি তখন বৃষ্টির ভিডিও রেকর্ড করছিলাম। সেই দিনটাই ছিল আমাদের প্রথম সামনা সামনি দেখা। তখন তো জানতামই না যে ওই বৃষ্টির দিনটি আমার মনের এক নতুন শুরুর তারিখ হয়ে থেকে যাবে। এরপর ১৪ জুলাই ২০২৬ যখন ফেসবুকে আমাদের প্রথম কথা হলো, একটা সাধারণ আলাপ যে কীভাবে এত প্রিয় হয়ে গেল, আমি নিজেও টের পাইনি।",
+          "তারপর এলো ৬ আগস্ট ২০২৬। সেদিন আমি প্রথমবার তোমার হাত ধরেছিলাম, আর আমরা একসাথে ইকোনমিক্স সেমিনারে গিয়েছিলাম। তোমার হাত ধরার সেই ছোট্ট মুহূর্তটা আমার কাছে অনেক বড় কিছু। কারণ ওটা আমার কাছে শুধু হাত ধরা ছিল না, ওটা ছিল একটু শান্তি, একটু ভরসা, আর মনে হয়েছিল আমি তোমাকে মন থেকে পাশে রাখতে চাই।",
+          "২২ আগস্ট ২০২৬ যখন আমি তোমাকে প্রপোজ করেছিলাম, তখন কোনো দেখানোর জন্য বা বড় কথা বলার জন্য করিনি। আমি সত্যিই তোমাকে ভালোবাসি এবং তোমাকে গুরুত্ব দিয়ে আমার জীবনে চাই। পরের দিন, ২৩ আগস্ট ২০২৬, তুমি খুব সুন্দর একটা কামিজ পরে হিস্ট্রি সেমিনারে গিয়েছিলে। আর আমি সবাইকে বলে দিয়েছিলাম যে আমি তোমাকে প্রপোজ করেছি, আমরা অফিসিয়ালি গার্লফ্রেন্ড আর বয়ফ্রেন্ড। সেদিন মনে হয়েছিল আমাদের গল্পটা আরও পরিষ্কার আর সুন্দর হয়ে উঠল।",
+          "প্রত্তু, আমি তোমাকে কোনো সাময়িক অধ্যায় হিসেবে কখনো দেখি না। আমি এমন একটি সম্পর্ক চাই যা সততা, বিশ্বস্ততা, সম্মান, বিশ্বাস আর পারস্পরিক বোঝাপড়ার ওপর দাঁড়িয়ে থাকবে। আমি জানি কোনো মানুষই নিখুঁত নয়, আর আমি তোমার কোনো নিখুঁত রূপ খুঁজিও না। আমি তোমাকে তোমার আসল রূপেই ভালোবাসি।",
+          "তোমার মিষ্টতা, তোমার বাচ্চামো, তোমার যত্নশীল মন, আবার মাঝে মাঝে তোমার রাগ, অভিমান আর অতিরিক্ত চিন্তা করা সবকিছুকেই আমি মন থেকে বুঝতে চাই। তুমি যখন চুপ করে থাকো বা কোনো কিছু নিয়ে কষ্ট পাও, আমি কখনো তোমার অনুভূতিগুলোকে ছোট করে দেখতে চাই না। আমি শুনতে চাই, বুঝতে চাই, আর ভুল বোঝাবুঝি হলে শান্তভাবে কথা বলে সব ঠিক করে নিতে চাই।",
+          "তুমি নিজের স্বপ্নগুলো নিয়ে বড় হও, নিজেকে নিয়ে আত্মবিশ্বাসী থাকো, নিজের খুশি আর এগিয়ে যাওয়ার পথটা নিজে গড়ে নাও। আমি তোমার পথ আটকে রাখতে চাই না, আমি চাই তোমার পাশে থেকে তোমাকে সাহস জোগাতে। কখনো যদি কঠিন সময় আসে, আমি চাই আমরা দুজন সততা আর ধৈর্য নিয়ে একসাথে তা পার করি।",
+          "২০২৭ সাল আসছে, আর আমি সত্যিই খুব আশাবাদী যে নতুন বছরে আমাদের আরও অনেক সত্যিকারের স্মৃতি তৈরি হবে। আমি কোনো অবাস্তব প্রতিশ্রুতি দিচ্ছি না, কিন্তু এটুকু বলছি যে প্রতিদিন আমি চেষ্টা করব তোমার কাছে সৎ, সম্মানজনক আর ভরসার জায়গা হয়ে থাকতে। ১০ জুন থেকে শুরু হওয়া আমাদের এই গল্পটা আমি আরও অনেক দিন লিখতে চাই, তোমার সাথেই।"
+        ],
+        signature: "তোমার তাহমিদ"
+      },
+
+      personalities: [
+        {
+          id: "cute",
+          title: "Cute Prottu",
+          subtitleBn: "তোমার মিষ্টি দিকটা",
+          icon: "sparkle",
+          message: [
+            "তোমার এই ছোট ছোট মিষ্টি ভাবগুলো মুহূর্তের মধ্যে আমার দিনের মন ভালো করে দেয়। তুমি নিজেও হয়তো জানো না, কিন্তু যখন খুব সহজভাবে কথা বলো বা হাসো, তখন তোমার মনের সরলতা খুব স্পষ্ট বোঝা যায়।",
+            "আমি চাই তুমি সবসময় এমন সহজ আর সুন্দর থাকো। কঠোর পৃথিবীর জন্য নিজেকে বদলে ফেলার কোনো দরকার নেই।"
+          ]
+        },
+        {
+          id: "childish",
+          title: "Childish Prottu",
+          subtitleBn: "তোমার বাচ্চামো আর আবদার",
+          icon: "balloon",
+          message: [
+            "অনেক মানুষ বড় হয়ে গেলে নিজের ভেতরের শিশুমনটা লুকিয়ে রাখে। কিন্তু আমার কাছে তোমার এই বাচ্চামো আর খামখেয়ালিপনাই সবচেয়ে সুন্দর একটা দিক।",
+            "তুমি যখন আবদার করো, ছোট্ট কোনো বিষয়ে দারুণ খুশি হয়ে যাও, বা একটু দুষ্টুমি করো, আমার খুব ভালো লাগে। তোমার এই শিশুমনটা আমার কাছে সবসময় নিরাপদ থাকুক।"
+          ]
+        },
+        {
+          id: "emotional",
+          title: "Emotional Prottu",
+          subtitleBn: "তোমার গভীর অনুভূতির মন",
+          icon: "drop",
+          message: [
+            "তুমি যে কিছু বিষয়ে খুব গভীরভাবে অনুভব করো, এটা কোনো দুর্বলতা নয়, প্রত্তু। এর মানে হলো তোমার মনটা সত্যিকারের আর নরম। আমি কখনো বলব না যে তুমি বেশি ভাবছো বা বেশি অনুভব করছো।",
+            "তোমার চোখে জল এলে বা মন ভারী লাগলে, আমি শুধু পাশে বসে শুনতে চাই আর তোমাকে একটু শান্তি দিতে চাই।"
+          ]
+        },
+        {
+          id: "caring",
+          title: "Caring Prottu",
+          subtitleBn: "তোমার যত্নশীল হৃদয়",
+          icon: "heart",
+          message: [
+            "তোমার যত্নশীল স্বভাবটা আমি খুব মন দিয়ে লক্ষ্য করি এবং সম্মান করি। অন্যের ছোট ছোট প্রয়োজন আর অনুভূতির কথা তুমি যে ভাবো, তা তোমাকে আরও সুন্দর মানুষ করে তোলে।",
+            "তবে সবার খেয়াল রাখতে গিয়ে নিজেকে ভুলে যেও না। আমিও ঠিক সমানভাবে তোমার যত্ন নিতে চাই।"
+          ]
+        },
+        {
+          id: "angry",
+          title: "Angry Prottu",
+          subtitleBn: "তোমার রাগ আর অভিমান",
+          icon: "flame",
+          message: [
+            "তুমি যখন রেগে যাও বা অভিমান করে কথা কম বলো, তাতে আমি বিরক্ত হই না। কারণ আমি জানি তোমার রাগের পেছনে কোনো ঘৃণা থাকে না, থাকে একটু কষ্ট অথবা বোঝাতে না পারার অনুভূতি।",
+            "আমি চাই না তুমি নিজের রাগ চেপে রাখো। আমি ধৈর্য ধরে তোমার কথা শুনব, আমার ভুল থাকলে স্বীকার করব, আর আমরা শান্তভাবে সব ঠিক করে নেব।"
+          ]
+        },
+        {
+          id: "playful",
+          title: "Playful Prottu",
+          subtitleBn: "তোমার চঞ্চল আর হাসিখুশি রূপ",
+          icon: "star",
+          message: [
+            "তোমার হাসিখুশি আর চঞ্চল দিকটা আমার ক্লান্ত দিনে মিষ্টি বাতাসের মতো কাজ করে। যেকোনো ভারী দিনের পর তোমার সাথে একটু হাসাহাসি বা মজার কথা বলা সব ক্লান্তি কমিয়ে দেয়।",
+            "তুমি এমনই থাকো, আমাদের সহজ হাসিগুলো যেন কখনো হারিয়ে না যায়।"
+          ]
+        },
+        {
+          id: "overthinking",
+          title: "Overthinking Prottu",
+          subtitleBn: "যখন মাথায় অনেক চিন্তা ঘোরে",
+          icon: "cloud",
+          message: [
+            "আমি জানি মাঝে মাঝে তোমার মাথায় অনেক কিছু একসাথে ঘুরপাক খায়। ছোট কোনো কথা নিয়েও তুমি অনেক ভেবে ফেলো, ভয় পাও বা মন খারাপ করো।",
+            "তখন কোনো প্রশ্ন মনের মধ্যে লুকিয়ে রেখো না। আমাকে সরাসরি জিজ্ঞেস করো, আমি সহজ আর স্পষ্টভাবে তোমাকে বুঝিয়ে বলব। একা একা ভাবতে হবে না।"
+          ]
+        },
+        {
+          id: "romantic",
+          title: "Romantic Prottu",
+          subtitleBn: "তোমার ভালোবাসার আপন ধরন",
+          icon: "rose",
+          message: [
+            "নিজের মতো করে ভালোবাসা প্রকাশ করার তোমার এই ধরনটা আমার খুব প্রিয়। কোনো কৃত্রিম নাটকীয়তা নয়, শুধু সত্যিকারের মনের একটু আপন টান আর সময়।",
+            "এই ভালোবাসাটাকে আমরা দুজন মিলে যত্নে রাখব, বছরের পর বছর আরও পরিণত আর সুন্দর করে তুলব।"
+          ]
+        }
+      ],
+
+      openWhenLetters: [
+        {
+          title: "Open when you miss me",
+          subtitleBn: "যখন আমাকে খুব মনে পড়বে",
+          paragraphs: [
+            "প্রত্তু, যদি এখন আমাকে মনে পড়ে আর সামনে না পাও, তাহলে চোখ বন্ধ করে একটু শান্তভাবে শ্বাস নাও। মনে করো ৬ আগস্টের সেই দিনটার কথা, যখন আমি প্রথমবার তোমার হাত ধরেছিলাম। দূরে থাকলেও সেই ভরসা আর ভালোবাসা কখনো কমে না।",
+            "তুমি আমার মনের খুব কাছে আছো। যখনই আমার কথা মনে পড়বে, আমাকে একটা ছোট্ট মেসেজ বা কল করে দিও। ব্যস্ত থাকলেও সময় পাওয়া মাত্র আমি আবার তোমার কাছেই ফিরে আসব।"
+          ]
+        },
+        {
+          title: "Open when you are angry with me",
+          subtitleBn: "যখন আমার ওপর খুব রাগ হবে",
+          paragraphs: [
+            "আমি জানি এই মুহূর্তে হয়তো আমার কোনো কথা বা কাজে তোমার খুব কষ্ট লেগেছে। তোমার রাগ হওয়াটা স্বাভাবিক, আর আমি তোমাকে জোর করছি না যে এখনই সব ভুলে যেতে হবে।",
+            "যতক্ষণ ইচ্ছে একটু সময় নাও। তারপর যখন কথা বলার মতো মনে হবে, আমাকে খুলে বলো ঠিক কোথায় খারাপ লেগেছে। আমি মন দিয়ে শুনব, অহংকার দেখাব না, আর আমার ভুল থাকলে সত্যিই শুধরে নেব।"
+          ]
+        },
+        {
+          title: "Open when you are overthinking",
+          subtitleBn: "যখন অকারণে অনেক চিন্তা হবে",
+          paragraphs: [
+            "একটু থামো, প্রত্তু। যে ভাবনাগুলো এখন তোমার মাথায় ঘুরছে, তার সবগুলোই সত্যি নাও হতে পারে। মন অনেক সময় আমাদের ভয়গুলোকেই বড় করে দেখায়।",
+            "একটা কথা সবসময় মনে রেখো, আমি তোমার সাথে কোনো লুকোচুরি খেলছি না, আমি পরিষ্কারভাবে তোমাকে নিয়ে ভাবি। যেকোনো সন্দেহ বা চিন্তা হলে আমাকে সহজভাবে জিজ্ঞেস করো। আমরা কথা বলে মনটা হালকা করে নেব।"
+          ]
+        },
+        {
+          title: "Open when you feel sad",
+          subtitleBn: "যখন মনটা অকারণে ভারী লাগবে",
+          paragraphs: [
+            "আজ যদি মন খারাপ থাকে, তবে নিজেকে জোর করে হাসতে হবে না। কিছু দিন একটু চুপচাপ আর কষ্টের হয়, আর সেটা একেবারেই স্বাভাবিক।",
+            "আমি চাই তুমি জানো যে খারাপ সময়ে আমি তোমাকে ছেড়ে যাব না। কথা বলতে চাইলে আমি শুনব, আর চুপ করে থাকতে চাইলেও পাশে থাকব। এই ভারী দিনটাও কেটে যাবে, আর তুমি আবার সহজভাবে শ্বাস নিতে পারবে।"
+          ]
+        },
+        {
+          title: "Open when you feel you are not enough",
+          subtitleBn: "যখন নিজেকে কম বলে মনে হবে",
+          paragraphs: [
+            "তুমি নিজেকে কম ভেবে কষ্ট পাও, এটা আমি একদমই চাই না, কারণ এটা মোটেও সত্যি নয়। তোমার মনের সরলতা, তোমার যত্নশীল স্বভাব, তোমার স্বপ্ন, সবকিছু নিয়েই তুমি ভীষণ মূল্যবান।",
+            "আমার কাছে কোনো নিখুঁত মানুষ হওয়ার দরকার নেই। তুমি যেমন আছো, ঠিক তেমনভাবেই আমি তোমাকে ভালোবাসি ও সম্মান করি। তুমি সত্যিই অনেক বেশি যথেষ্ট, প্রত্তু।"
+          ]
+        },
+        {
+          title: "Open when you need reassurance",
+          subtitleBn: "যখন একটু ভরসার কথা শুনতে চাইবে",
+          paragraphs: [
+            "শোনো, আমি এখানেই আছি। ১০ জুন থেকে শুরু হয়ে ২৩ আগস্ট পেরিয়ে ২০২৭ পর্যন্ত, আমার মনের কথাটা একই আছে। আমি তোমাকে গুরুত্ব দিয়ে ভালোবাসি, আর আমাদের সম্পর্কটা আমার কাছে সত্যিই অনেক বড়।",
+            "তুমি আমার জীবনে কোনো সাময়িক পছন্দ নও। আমি তোমাকে সম্মান করি, তোমার অনুভূতি বুঝতে চাই, আর তোমার সাথে একটি দীর্ঘ ও সুন্দর সম্পর্ক গড়তে চাই। যেকোনো দিন প্রয়োজন হলে এই চিঠিটা আবার পড়ে নিও।"
+          ]
+        },
+        {
+          title: "Open when you want to smile",
+          subtitleBn: "যখন একটু হাসতে মন চাইবে",
+          paragraphs: [
+            "আচ্ছা, একটা মিষ্টি কথা মনে করিয়ে দিই? ২৩ আগস্টের হিস্ট্রি সেমিনারে তুমি যখন সেই সুন্দর কামিজটা পরে গিয়েছিলে, আর আমি সবাইকে বলে দিয়েছিলাম যে আমরা অফিসিয়ালি গার্লফ্রেন্ড আর বয়ফ্রেন্ড, তোমার সেই মুহূর্তের ছবিটা আজও আমার খুব ভালো লাগে।",
+            "এখন একটু হেসে দাও তো। তোমার হাসিটা ভীষণ সুন্দর, আর আমি চাই ২০২৭ সালেও এমন অনেক ছোট ছোট কারণ থাকুক যার জন্য তুমি মন খুলে হাসতে পারো।"
+          ]
+        }
+      ],
+
+      promises: [
+        {
+          roman: "I",
+          title: "Honesty",
+          short: "স্পষ্ট আর সত্যি কথা বলা।",
+          action: "আমি কোনো কিছু লুকিয়ে রাখব না বা মিথ্যে আশ্বাস দেব না। কঠিন হলেও সত্যি কথাটা সম্মানের সাথে তোমার সামনে বলব, যাতে আমাদের মাঝে কোনো ভুল বোঝাবুঝি জমে না থাকে।"
+        },
+        {
+          roman: "II",
+          title: "Loyalty",
+          short: "তোমার বিশ্বাসের মর্যাদা রাখা।",
+          action: "তুমি সামনে থাকো বা না থাকো, আমার আচরণ ও সম্মান সবসময় একই রকম থাকবে। এমন কোনো কাজ করব না, যাতে তোমার মনের বিশ্বাস ভেঙে যায়।"
+        },
+        {
+          roman: "III",
+          title: "Respect",
+          short: "তোমার মতামত আর সীমাকে সম্মান।",
+          action: "তোমার ইচ্ছা, তোমার সম্মান এবং তোমার নিজস্ব সীমাকে আমি সবসময় গুরুত্ব দেব। কখনো কথা কাটাকাটি হলেও কোনো কঠোর বা অপমানজনক ভাষা ব্যবহার করব না।"
+        },
+        {
+          roman: "IV",
+          title: "Understanding",
+          short: "শুধু শোনা নয়, মন থেকে বোঝা।",
+          action: "তোমার অনুভূতি, অতিরিক্ত চিন্তা বা ছোট ছোট অভিমানগুলোকে আমি কখনো উড়িয়ে দেব না। আগে তোমার দিক থেকে বিষয়টি বুঝতে চেষ্টা করব, তারপর নিজের কথা বলব।"
+        },
+        {
+          roman: "V",
+          title: "Patience",
+          short: "কঠিন সময়ে তাড়াহুড়ো না করা।",
+          action: "সব সমস্যার সমাধান সঙ্গে সঙ্গে পাওয়া যায় না। আমরা দুজন বা কেউ একজন চিন্তিত থাকলে আমি ধৈর্য ধরে সময় দেব আর শান্তভাবে সমাধান খুঁজব।"
+        },
+        {
+          roman: "VI",
+          title: "Consistency",
+          short: "শুধু শুরুতে নয়, প্রতিদিন একই যত্ন।",
+          action: "ভালোবাসা শুধু বিশেষ দিন বা বড় কথার জন্য নয়। আমি চেষ্টা করব আমার ছোট ছোট চেষ্টা ও যত্ন প্রতিদিন ধরে রাখতে, যাতে তুমি কখনো নিজেকে একা না ভাবো।"
+        },
+        {
+          roman: "VII",
+          title: "Communication",
+          short: "কথা বন্ধ না করে খুলে বলা।",
+          action: "ভুল বোঝাবুঝি হলে চুপ করে দূরে সরে না গিয়ে, আমরা বসে সহজভাবে কথা বলব। আমার কোনো কিছু খারাপ লাগলে আমি বলব, আর তোমার কথাও মন দিয়ে শুনব।"
+        },
+        {
+          roman: "VIII",
+          title: "Supporting Each Other's Dreams",
+          short: "তোমার এগিয়ে যাওয়ার পাশে থাকা।",
+          action: "আমি চাই তুমি নিজের পড়াশোনা, ভবিষ্যৎ, শখ আর স্বপ্ন নিয়ে সামনে এগিয়ে যাও। তোমার সাফল্য আমারও আনন্দ, আর আমি পাশে থেকে সবসময় সাহস জোগাব।"
+        }
+      ],
+
+      littleThings: [
+        { x: 12, y: 28, shape: "star", label: "এক", text: "১০ জুনের সেই বৃষ্টির দিনটা আজও আমার কাছে এক শান্ত আশীর্বাদের মতো হয়ে আছে।" },
+        { x: 24, y: 62, shape: "heart", label: "দুই", text: "তোমার ছোট ছোট বাচ্চামো আর আবদার আমার মনের সবচেয়ে মিষ্টি জায়গাটা দখল করে আছে।" },
+        { x: 34, y: 24, shape: "star", label: "তিন", text: "কোনো ভান না রেখে তুমি যে এত সহজ আর সত্যিকারেরভাবে কথা বলো, সেটা আমার খুব ভালো লাগে।" },
+        { x: 43, y: 52, shape: "bloom", label: "চার", text: "২৩ আগস্টের সেই সুন্দর কামিজ পরা প্রত্তুর ছবিটা আমার মনে আজও খুব স্পষ্ট।" },
+        { x: 52, y: 20, shape: "heart", label: "পাঁচ", text: "তোমার যত্নশীল মনটা দেখে মনে হয় আমার পাশে সত্যিই একজন ভালো মানুষ আছে।" },
+        { x: 60, y: 68, shape: "star", label: "ছয়", text: "ইকোনমিক্স সেমিনারে যাওয়ার সময় প্রথমবার তোমার হাত ধরার সেই শান্তিটা আমি কখনো ভুলব না।" },
+        { x: 68, y: 34, shape: "bloom", label: "সাত", text: "তোমার রাগ আর অভিমানের মাঝেও আমি এক অদ্ভুত আপন টান খুঁজে পাই।" },
+        { x: 78, y: 56, shape: "heart", label: "আট", text: "তোমার প্রাণখোলা হাসিটা যেকোনো ভারী দিনকে মুহূর্তেই হালকা করে দিতে পারে।" },
+        { x: 87, y: 24, shape: "star", label: "নয়", text: "১৪ জুলাই যে কথাগুলো শুরু হয়েছিল, আজ সেগুলোই আমার প্রতিদিনের ভালো লাগার কারণ।" },
+        { x: 18, y: 82, shape: "star", label: "দশ", text: "নিজের অনুভূতির ব্যাপারে তুমি যে সৎ, এটাই আমার কাছে অনেক বড় সম্মানের বিষয়।" },
+        { x: 48, y: 82, shape: "heart", label: "এগারো", text: "অনেক বড় কিছু নয়, তোমার সহজভাবে পাশে থাকাটাই আমার কাছে সবচেয়ে দামী।" },
+        { x: 82, y: 82, shape: "bloom", label: "বারো", text: "আমার ছোট্ট পৃথিবীতে তুমি শুধু প্রেমিকা নও, তুমি আমার সত্যিকারের প্রিয় সাথী।" }
+      ],
+
+      surprise: {
+        message: "১০ জুনের সেই বৃষ্টির দিন থেকে শুরু হয়ে, ১৪ জুলাইয়ের প্রথম কথা, ৬ আগস্টের প্রথম হাত ধরা, ২২ আগস্টের প্রপোজ করা, আর ২৩ আগস্টের নতুন শুরু। এই সবকিছু আমার কাছে এক সত্যিকারের সুন্দর ছবির মতো। ২০২৭ সালে আমি আরও শান্ত, আরও সম্মানজনক আর আরও সত্যিকারের ভালোবাসা নিয়ে তোমার পাশে থাকতে চাই। যদি আবার নতুন করে শুরু করার সুযোগ আসে, আমি বারবার তোমাকেই বেছে নেব, প্রত্তু।",
+        happyLine: "Happy New Year, My Favourite Person.",
+        subLine: "Here's to our story, our memories, and all the beautiful chapters yet to come.",
+        signature: "Always yours, Tahmid ❤️"
+      }
+    };
+
+    /* =====================================================================
+       UTILITIES & SVG ICONS
+    ===================================================================== */
+    const REDUCED_MOTION = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const IS_SMALL_SCREEN = window.innerWidth < 640;
+
+    function toBanglaDigits(num) {
+      const bn = ["০", "১", "২", "৩", "৪", "৫", "৬", "৭", "৮", "৯"];
+      return String(num).replace(/\d/g, (d) => bn[Number(d)]);
+    }
+
+    function el(tag, className, text) {
+      const node = document.createElement(tag);
+      if (className) node.className = className;
+      if (typeof text === "string") node.textContent = text;
+      return node;
+    }
+
+    function getIconSvg(name) {
+      const paths = {
+        sparkle: '<path d="M12 2l2.2 6.8L21 11l-6.8 2.2L12 20l-2.2-6.8L3 11l6.8-2.2L12 2z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" fill="none"/>',
+        balloon: '<path d="M12 3a6 6 0 0 0-6 6c0 4 3.5 7 6 7s6-3 6-7a6 6 0 0 0-6-6z" stroke="currentColor" stroke-width="1.5" fill="none"/><path d="M12 16c-.5 2-1.5 3.5 0 5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" fill="none"/>',
+        drop: '<path d="M12 3s6.5 6.8 6.5 11.2a6.5 6.5 0 0 1-13 0C5.5 9.8 12 3 12 3z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" fill="none"/>',
+        heart: '<path d="M12 20s-7-4.4-9-8.3C1.4 8.5 3.4 5 6.8 5c2 0 3.7 1.1 5.2 2.8C13.5 6.1 15.2 5 17.2 5c3.4 0 5.4 3.5 3.8 6.7C19 15.6 12 20 12 20z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" fill="none"/>',
+        flame: '<path d="M12 21c3.8 0 6.5-2.6 6.5-6.2 0-3.3-2.4-5.7-4.2-8.2-.4-.6-1.2-.3-1.2.4-.1 1.6-1 2.7-2.1 2.7-1.1 0-1.6-1.2-1.3-2.8.1-.7-.7-1.1-1.2-.6C6.4 8.4 5.5 11.4 5.5 14.8 5.5 18.4 8.2 21 12 21z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" fill="none"/>',
+        star: '<path d="M12 3l2.6 5.4 6 .9-4.3 4.2 1 6L12 16.7 6.7 19.5l1-6-4.3-4.2 6-.9L12 3z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" fill="none"/>',
+        cloud: '<path d="M6.8 18h10.7a4 4 0 0 0 .4-8 5.4 5.4 0 0 0-10.3-1.5A3.6 3.6 0 0 0 6.8 18z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" fill="none"/>',
+        rose: '<circle cx="12" cy="9.5" r="4.5" stroke="currentColor" stroke-width="1.5" fill="none"/><path d="M9.8 9.2a2.2 2.2 0 1 1 3.7 1.6M12 14v7M12 17.5c2.2 0 3.5-1.1 4-2.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" fill="none"/>',
+        bloom: '<circle cx="12" cy="12" r="2.2" fill="currentColor"/><ellipse cx="12" cy="6.2" rx="2" ry="3.2" stroke="currentColor" stroke-width="1.2" fill="none"/><ellipse cx="12" cy="17.8" rx="2" ry="3.2" stroke="currentColor" stroke-width="1.2" fill="none"/><ellipse cx="6.2" cy="12" rx="3.2" ry="2" stroke="currentColor" stroke-width="1.2" fill="none"/><ellipse cx="17.8" cy="12" rx="3.2" ry="2" stroke="currentColor" stroke-width="1.2" fill="none"/>'
+      };
+      return `<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">${paths[name] || paths.star}</svg>`;
+    }
+
+    /* =====================================================================
+       SMOOTH BACKGROUND MUSIC ENGINE (with Fade In / Fade Out)
+    ===================================================================== */
+    const bgAudio = document.getElementById("bg-music");
+    const musicControl = document.getElementById("music-control");
+    const musicToggleBtn = document.getElementById("music-toggle-btn");
+    const musicLabelText = document.getElementById("music-label-text");
+    const musicVolumeInput = document.getElementById("music-volume");
+
+    bgAudio.src = STORY_CONFIG.musicUrl;
+    let targetVolume = parseFloat(musicVolumeInput.value) || 0.55;
+    bgAudio.volume = 0;
+    let musicFadeRaf = null;
+    let hasAttemptedAutoPlay = false;
+
+    function fadeVolumeTo(goal, durationMs, onComplete) {
+      if (musicFadeRaf) cancelAnimationFrame(musicFadeRaf);
+      const startVol = bgAudio.volume;
+      const startTime = performance.now();
+
+      function tick(now) {
+        const progress = Math.min(1, (now - startTime) / durationMs);
+        const eased = 1 - Math.pow(1 - progress, 3);
+        bgAudio.volume = Math.max(0, Math.min(1, startVol + (goal - startVol) * eased));
+        if (progress < 1) {
+          musicFadeRaf = requestAnimationFrame(tick);
+        } else {
+          musicFadeRaf = null;
+          if (onComplete) onComplete();
+        }
+      }
+      musicFadeRaf = requestAnimationFrame(tick);
+    }
+
+    function updateMusicUI(playing) {
+      musicControl.classList.toggle("is-playing", playing);
+      musicToggleBtn.setAttribute("aria-pressed", String(playing));
+      musicLabelText.textContent = playing ? "গান চলছে" : "গান চালাও";
+    }
+
+    function playBackgroundMusic(fadeMs = 1800) {
+      bgAudio.play().then(() => {
+        updateMusicUI(true);
+        fadeVolumeTo(targetVolume, fadeMs);
+      }).catch(() => {
+        updateMusicUI(false);
+      });
+    }
+
+    function pauseBackgroundMusic() {
+      fadeVolumeTo(0, 650, () => {
+        bgAudio.pause();
+        updateMusicUI(false);
+      });
+    }
+
+    musicToggleBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      hasAttemptedAutoPlay = true;
+      if (bgAudio.paused) {
+        playBackgroundMusic(1400);
+      } else {
+        pauseBackgroundMusic();
+      }
+    });
+
+    musicVolumeInput.addEventListener("input", () => {
+      targetVolume = parseFloat(musicVolumeInput.value);
+      if (!bgAudio.paused) {
+        bgAudio.volume = targetVolume;
+      }
+    });
+
+    bgAudio.addEventListener("error", () => {
+      musicControl.classList.add("has-error");
+      musicLabelText.textContent = "গান পাওয়া যায়নি";
+    });
+
+    /* Attempt seamless playback on first user gesture anywhere on page */
+    function initFirstGestureMusic() {
+      const handler = () => {
+        if (!hasAttemptedAutoPlay && bgAudio.paused) {
+          hasAttemptedAutoPlay = true;
+          playBackgroundMusic(2000);
+        }
+      };
+      ["pointerdown", "keydown"].forEach((ev) => {
+        document.addEventListener(ev, handler, { once: true, passive: true });
+      });
+    }
+
+    /* =====================================================================
+       TIMELINE SCENES & DYNAMIC SECTION RENDERING
+    ===================================================================== */
+    function getSceneMarkup(item) {
+      if (item.sceneType === "rain") {
+        let drops = "";
+        for (let i = 0; i < 18; i++) {
+          const left = (i * 5.7 + 3) % 96;
+          const dur = (1.1 + (i % 5) * 0.28).toFixed(2);
+          const delay = (-(i * 0.23)).toFixed(2);
+          drops += `<span class="rain-drop-mini" style="left:${left}%;animation-duration:${dur}s;animation-delay:${delay}s;"></span>`;
+        }
+        return `
+          <div class="memory-scene scene-rain" aria-hidden="true">
+            ${drops}
+            <div class="rain-ripple" style="left:30%;animation-delay:0s;"></div>
+            <div class="rain-ripple" style="left:62%;animation-delay:1.5s;"></div>
+            <span class="viewfinder-corner vf-tl"></span>
+            <span class="viewfinder-corner vf-tr"></span>
+            <span class="viewfinder-corner vf-bl"></span>
+            <span class="viewfinder-corner vf-br"></span>
+            <span class="rec-indicator"><span class="rec-dot"></span>Rain Video</span>
+            <div class="scene-caption"><span>${item.sceneLabelLeft}</span><span>${item.sceneLabelRight}</span></div>
+          </div>`;
+      }
+
+      if (item.sceneType === "chat") {
+        return `
+          <div class="memory-scene scene-chat" aria-hidden="true">
+            <div class="chat-motif">
+              <div class="chat-pill left"><span class="chat-dot"></span><span class="chat-line-bar"></span></div>
+              <div class="chat-pill right"><span class="chat-line-bar"></span><span class="chat-dot"></span></div>
+              <div class="chat-pill left small"><span class="chat-dot"></span><span class="chat-line-bar"></span></div>
+            </div>
+            <div class="scene-caption"><span>${item.sceneLabelLeft}</span><span>${item.sceneLabelRight}</span></div>
+          </div>`;
+      }
+
+      if (item.sceneType === "hands") {
+        return `
+          <div class="memory-scene" aria-hidden="true">
+            <svg class="scene-svg-art soft-pulse" viewBox="0 0 320 200" fill="none">
+              <defs>
+                <radialGradient id="handGlow" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="#f5c6d2" stop-opacity="0.34"/>
+                  <stop offset="55%" stop-color="#dfb870" stop-opacity="0.14"/>
+                  <stop offset="100%" stop-color="#dfb870" stop-opacity="0"/>
+                </radialGradient>
+              </defs>
+              <circle cx="160" cy="100" r="76" fill="url(#handGlow)"/>
+              <circle cx="160" cy="100" r="56" stroke="#dfb870" stroke-opacity="0.32" stroke-width="1" stroke-dasharray="3 5"/>
+              <path d="M24 128 C72 118, 108 106, 134 94 C144 89, 154 90, 160 98 C153 106, 144 111, 134 115" stroke="#f5c6d2" stroke-width="2.2" stroke-linecap="round"/>
+              <path d="M134 115 C146 116, 158 112, 167 104" stroke="#f5c6d2" stroke-width="1.8" stroke-linecap="round"/>
+              <path d="M296 76 C248 86, 212 96, 184 106 C173 110, 163 108, 157 99 C165 91, 175 86, 188 84" stroke="#e9c885" stroke-width="2.2" stroke-linecap="round"/>
+              <path d="M161 95 C168 85, 179 81, 192 80" stroke="#e9c885" stroke-width="1.8" stroke-linecap="round"/>
+              <path d="M148 124 C158 128, 170 124, 178 116" stroke="#f5c6d2" stroke-opacity="0.65" stroke-width="1.6" stroke-linecap="round"/>
+              <path d="M160 66 l2.5 5 5.5.8-4 3.8 1 5.4-5-2.6-5 2.6 1-5.4-4-3.8 5.5-.8z" fill="#f3dcab" fill-opacity="0.82"/>
+            </svg>
+            <div class="scene-caption"><span>${item.sceneLabelLeft}</span><span>${item.sceneLabelRight}</span></div>
+          </div>`;
+      }
+
+      if (item.sceneType === "proposal") {
+        return `
+          <div class="memory-scene" aria-hidden="true">
+            <svg class="scene-svg-art soft-pulse" viewBox="0 0 320 200" fill="none">
+              <defs>
+                <radialGradient id="roseHalo" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="#f5c6d2" stop-opacity="0.34"/>
+                  <stop offset="60%" stop-color="#a92f4d" stop-opacity="0.12"/>
+                  <stop offset="100%" stop-color="#a92f4d" stop-opacity="0"/>
+                </radialGradient>
+              </defs>
+              <circle cx="160" cy="96" r="78" fill="url(#roseHalo)"/>
+              <circle cx="160" cy="96" r="56" stroke="#dfb870" stroke-width="1.1" stroke-opacity="0.5"/>
+              <circle cx="160" cy="96" r="46" stroke="#f5c6d2" stroke-width="0.8" stroke-opacity="0.35"/>
+              <path d="M160 126 C160 126 122 103 122 80 C122 65 135 55 148 59 C154 61 158 66 160 70 C162 66 166 61 172 59 C185 55 198 65 198 80 C198 103 160 126 160 126 Z" fill="#9a2844" fill-opacity="0.64" stroke="#f5c6d2" stroke-width="1.6"/>
+              <path d="M160 126 V154" stroke="#dfb870" stroke-width="1.4" stroke-linecap="round"/>
+              <path d="M160 142 C148 139 143 134 140 129 M160 145 C172 142 178 136 181 131" stroke="#dfb870" stroke-width="1.2" stroke-linecap="round"/>
+            </svg>
+            <div class="scene-caption"><span>${item.sceneLabelLeft}</span><span>${item.sceneLabelRight}</span></div>
+          </div>`;
+      }
+
+      return `
+        <div class="memory-scene" aria-hidden="true">
+          <svg class="scene-svg-art soft-pulse" viewBox="0 0 320 200" fill="none">
+            <defs>
+              <radialGradient id="archGlow" cx="50%" cy="55%" r="50%">
+                <stop offset="0%" stop-color="#dfb870" stop-opacity="0.24"/>
+                <stop offset="100%" stop-color="#dfb870" stop-opacity="0"/>
+              </radialGradient>
+            </defs>
+            <circle cx="160" cy="108" r="82" fill="url(#archGlow)"/>
+            <path d="M88 158 V84 C88 48 124 34 160 22 C196 34 232 48 232 84 V158" stroke="#dfb870" stroke-width="1.5" stroke-opacity="0.72"/>
+            <path d="M100 158 V88 C100 58 130 44 160 34 C190 44 220 58 220 88 V158" stroke="#f5c6d2" stroke-width="0.9" stroke-opacity="0.45"/>
+            <line x1="72" y1="158" x2="248" y2="158" stroke="#dfb870" stroke-opacity="0.55" stroke-width="1.2"/>
+            <path d="M160 112 C145 104 126 104 114 110 V142 C126 136 145 136 160 144 C175 136 194 136 206 142 V110 C194 104 175 104 160 112 Z" fill="#3a1222" fill-opacity="0.75" stroke="#e9c885" stroke-width="1.4" stroke-linejoin="round"/>
+            <line x1="160" y1="112" x2="160" y2="144" stroke="#dfb870" stroke-width="1.1"/>
+            <path d="M126 119 H148 M126 127 H144 M172 119 H194 M176 127 H194" stroke="#f5c6d2" stroke-opacity="0.65" stroke-width="1.1" stroke-linecap="round"/>
+            <circle cx="160" cy="74" r="4" fill="#f5c6d2" fill-opacity="0.88"/>
+            <path d="M160 58 C165 65 165 71 160 74 C155 71 155 65 160 58 Z M160 90 C165 83 165 77 160 74 C155 77 155 83 160 90 Z M144 74 C151 69 157 69 160 74 C157 79 151 79 144 74 Z M176 74 C169 69 163 69 160 74 C163 79 169 79 176 74 Z" stroke="#f5c6d2" stroke-width="1.1" fill="#f5c6d2" fill-opacity="0.22"/>
+          </svg>
+          <div class="scene-caption"><span>${item.sceneLabelLeft}</span><span>${item.sceneLabelRight}</span></div>
+        </div>`;
+    }
+
+    function renderTimeline() {
+      const container = document.getElementById("timeline-container");
+      STORY_CONFIG.timeline.forEach((item, idx) => {
+        const row = el("article", "timeline-item");
+        const node = el("span", "timeline-node");
+        node.setAttribute("aria-hidden", "true");
+
+        const isEven = idx % 2 === 1;
+        const cardCol = el("div", `timeline-card-col ${isEven ? "reveal-right" : "reveal-left"}`);
+        const card = el("div", "timeline-card");
+        card.appendChild(el("span", "timeline-date", item.date));
+        card.appendChild(el("h3", "timeline-title", item.title));
+        card.appendChild(el("p", "timeline-desc", item.description));
+
+        const moreBtn = el("button", "timeline-more-btn", "এই দিনের মনের কথা পড়ো");
+        moreBtn.type = "button";
+        moreBtn.setAttribute("aria-expanded", "false");
+
+        const reflWrap = el("div", "timeline-reflection");
+        const reflInner = el("div", "timeline-reflection-inner");
+        reflInner.appendChild(el("div", "timeline-reflection-box", item.reflection));
+        reflWrap.appendChild(reflInner);
+
+        moreBtn.addEventListener("click", () => {
+          const open = reflWrap.classList.toggle("is-open");
+          moreBtn.setAttribute("aria-expanded", String(open));
+          moreBtn.textContent = open ? "নোটটি লুকিয়ে রাখো" : "এই দিনের মনের কথা পড়ো";
+        });
+
+        card.appendChild(moreBtn);
+
+        if (item.photoUrl && item.photoUrl.trim() !== "") {
+          const frame = el("div", "timeline-photo-frame");
+          const img = document.createElement("img");
+          img.src = item.photoUrl.trim();
+          img.alt = item.title;
+          img.loading = "lazy";
+          img.addEventListener("error", () => frame.remove());
+          frame.appendChild(img);
+          card.appendChild(frame);
+        }
+
+        card.appendChild(reflWrap);
+        cardCol.appendChild(card);
+
+        const visualCol = el("div", `timeline-visual-col ${isEven ? "reveal-left" : "reveal-right"}`);
+        visualCol.innerHTML = getSceneMarkup(item);
+
+        row.appendChild(node);
+        row.appendChild(cardCol);
+        row.appendChild(visualCol);
+        container.appendChild(row);
+      });
+    }
+
+    function renderCampus() {
+      const confirmedGrid = document.getElementById("campus-confirmed-grid");
+      STORY_CONFIG.campusMemories.forEach((mem, i) => {
+        const card = el("article", "campus-card reveal");
+        card.style.setProperty("--stagger", `${i * 120}ms`);
+        const meta = el("div", "campus-meta");
+        meta.appendChild(el("span", "campus-tag", mem.tag));
+        meta.appendChild(el("span", "campus-date", mem.date));
+        card.appendChild(meta);
+        card.appendChild(el("h3", "campus-title", mem.title));
+        card.appendChild(el("p", "campus-body", mem.body));
+        confirmedGrid.appendChild(card);
+      });
+
+      const placeholderGrid = document.getElementById("campus-placeholders-grid");
+      STORY_CONFIG.campusPlaceholders.forEach((ph, i) => {
+        const card = el("div", "placeholder-card reveal");
+        card.style.setProperty("--stagger", `${i * 95}ms`);
+        const icon = el("div", "placeholder-icon");
+        icon.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>';
+        card.appendChild(icon);
+        card.appendChild(el("p", "placeholder-label", ph.label));
+        card.appendChild(el("p", "placeholder-desc", ph.desc));
+        placeholderGrid.appendChild(card);
+      });
+    }
+
+    function renderLoveLetter() {
+      document.getElementById("letter-salutation").textContent = STORY_CONFIG.loveLetter.salutation;
+      const body = document.getElementById("letter-body");
+      const paras = STORY_CONFIG.loveLetter.paragraphs.map((text) => {
+        const p = el("p", "", text);
+        body.appendChild(p);
+        return p;
+      });
+      document.getElementById("letter-sign-name").textContent = STORY_CONFIG.loveLetter.signature;
+
+      const env = document.getElementById("main-envelope");
+      const paper = document.getElementById("letter-paper");
+      const foldBtn = document.getElementById("fold-letter-btn");
+
+      function openLetter() {
+        if (env.classList.contains("is-opening")) return;
+        env.classList.add("is-opening");
+
+        setTimeout(() => {
+          env.classList.add("is-hidden");
+          env.classList.remove("is-opening");
+          paper.classList.add("is-open");
+          paras.forEach((p) => p.classList.remove("is-in"));
+          paras.forEach((p, idx) => {
+            setTimeout(() => p.classList.add("is-in"), 180 + idx * 140);
+          });
+          paper.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        }, REDUCED_MOTION ? 0 : 480);
+      }
+
+      env.addEventListener("click", openLetter);
+      env.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          openLetter();
+        }
+      });
+
+      foldBtn.addEventListener("click", () => {
+        paper.classList.remove("is-open");
+        paras.forEach((p) => p.classList.remove("is-in"));
+        env.classList.remove("is-hidden");
+        env.scrollIntoView({ behavior: "smooth", block: "center" });
+      });
+    }
+
+    /* Shared Modal with Silky Crossfade */
+    let modalState = { items: [], index: 0, mode: "personality" };
+    const readerModal = document.getElementById("reader-modal");
+    const modalContentFade = document.getElementById("modal-content-fade");
+    const modalEyebrow = document.getElementById("modal-eyebrow");
+    const modalTitle = document.getElementById("modal-title");
+    const modalSubtitleBn = document.getElementById("modal-subtitle-bn");
+    const modalBody = document.getElementById("modal-body");
+    const modalPrevBtn = document.getElementById("modal-prev-btn");
+    const modalNextBtn = document.getElementById("modal-next-btn");
+    const modalCloseBtn = document.getElementById("modal-close-btn");
+    const openedEnvelopes = new Set();
+
+    function writeModalContent() {
+      const item = modalState.items[modalState.index];
+      if (!item) return;
+      modalEyebrow.textContent = modalState.mode === "personality" ? "Every Version of You" : "Open When Letter";
+      modalTitle.textContent = item.title;
+      modalSubtitleBn.textContent = item.subtitleBn || "";
+      modalBody.innerHTML = "";
+      (item.paragraphs || item.message || []).forEach((p) => modalBody.appendChild(el("p", "", p)));
+
+      if (modalState.mode === "openWhen") {
+        openedEnvelopes.add(modalState.index);
+        const card = document.querySelector(`[data-open-when-idx="${modalState.index}"]`);
+        if (card) {
+          card.classList.add("is-opened");
+          const status = card.querySelector(".mini-envelope-status");
+          if (status) status.textContent = "আবার পড়ো";
+        }
+      }
+    }
+
+    function switchModalIndex(nextIndex) {
+      modalContentFade.classList.add("is-switching");
+      setTimeout(() => {
+        modalState.index = nextIndex;
+        writeModalContent();
+        modalContentFade.classList.remove("is-switching");
+      }, REDUCED_MOTION ? 0 : 210);
+    }
+
+    function openModal(mode, items, index) {
+      modalState = { mode, items, index };
+      writeModalContent();
+      readerModal.classList.add("is-open");
+      modalCloseBtn.focus();
+    }
+
+    function closeModal() {
+      readerModal.classList.remove("is-open");
+    }
+
+    modalCloseBtn.addEventListener("click", closeModal);
+    readerModal.addEventListener("click", (e) => {
+      if (e.target === readerModal) closeModal();
+    });
+    modalPrevBtn.addEventListener("click", () => {
+      switchModalIndex((modalState.index - 1 + modalState.items.length) % modalState.items.length);
+    });
+    modalNextBtn.addEventListener("click", () => {
+      switchModalIndex((modalState.index + 1) % modalState.items.length);
+    });
+    document.addEventListener("keydown", (e) => {
+      if (!readerModal.classList.contains("is-open")) return;
+      if (e.key === "Escape") closeModal();
+      if (e.key === "ArrowLeft") modalPrevBtn.click();
+      if (e.key === "ArrowRight") modalNextBtn.click();
+    });
+
+    function renderPersonalities() {
+      const grid = document.getElementById("personality-grid");
+      STORY_CONFIG.personalities.forEach((item, index) => {
+        const card = el("button", "personality-card reveal");
+        card.type = "button";
+        card.style.setProperty("--stagger", `${(index % 4) * 75}ms`);
+        const emblem = el("span", "personality-emblem");
+        emblem.innerHTML = getIconSvg(item.icon);
+        card.appendChild(emblem);
+        card.appendChild(el("span", "personality-name", item.title));
+        card.appendChild(el("span", "personality-tap", "বার্তাটি পড়ো"));
+        card.addEventListener("click", () => openModal("personality", STORY_CONFIG.personalities, index));
+        grid.appendChild(card);
+      });
+    }
+
+    function renderOpenWhen() {
+      const grid = document.getElementById("open-when-grid");
+      STORY_CONFIG.openWhenLetters.forEach((item, index) => {
+        const card = el("button", "mini-envelope reveal");
+        card.type = "button";
+        card.style.setProperty("--stagger", `${(index % 3) * 85}ms`);
+        card.setAttribute("data-open-when-idx", String(index));
+        const seal = el("span", "mini-seal");
+        seal.setAttribute("aria-hidden", "true");
+        seal.innerHTML = "&#10084;";
+        card.appendChild(seal);
+        card.appendChild(el("span", "mini-envelope-title", item.title));
+        card.appendChild(el("span", "mini-envelope-bn", item.subtitleBn));
+        card.appendChild(el("span", "mini-envelope-status", "খুলতে ক্লিক করো"));
+        card.addEventListener("click", () => openModal("openWhen", STORY_CONFIG.openWhenLetters, index));
+        grid.appendChild(card);
+      });
+    }
+
+    function renderPromises() {
+      const grid = document.getElementById("promises-grid");
+      const toggleAllBtn = document.getElementById("toggle-all-promises-btn");
+      let allExpanded = false;
+
+      const cards = STORY_CONFIG.promises.map((p, index) => {
+        const card = el("button", "promise-card reveal");
+        card.type = "button";
+        card.style.setProperty("--stagger", `${(index % 4) * 75}ms`);
+        card.setAttribute("aria-expanded", "false");
+
+        const head = el("div", "promise-head");
+        head.appendChild(el("span", "promise-roman", p.roman));
+        const icon = el("span", "promise-toggle-icon", "+");
+        icon.setAttribute("aria-hidden", "true");
+        head.appendChild(icon);
+
+        const bodyWrap = el("div", "promise-body-wrap");
+        const bodyInner = el("div", "promise-body-inner");
+        bodyInner.appendChild(el("p", "promise-body", p.action));
+        bodyWrap.appendChild(bodyInner);
+
+        card.appendChild(head);
+        card.appendChild(el("h3", "promise-title", p.title));
+        card.appendChild(el("p", "promise-short", p.short));
+        card.appendChild(bodyWrap);
+
+        card.addEventListener("click", () => {
+          const isOpen = card.classList.toggle("is-open");
+          card.setAttribute("aria-expanded", String(isOpen));
+        });
+
+        grid.appendChild(card);
+        return card;
+      });
+
+      toggleAllBtn.addEventListener("click", () => {
+        allExpanded = !allExpanded;
+        cards.forEach((c, idx) => {
+          setTimeout(() => {
+            c.classList.toggle("is-open", allExpanded);
+            c.setAttribute("aria-expanded", String(allExpanded));
+          }, REDUCED_MOTION ? 0 : idx * 45);
+        });
+        toggleAllBtn.textContent = allExpanded ? "সবগুলো বন্ধ করো" : "সবগুলো প্রতিশ্রুতি দেখো";
+      });
+    }
+
+    function renderConstellation() {
+      const sky = document.getElementById("constellation-sky");
+      const linesSvg = document.getElementById("constellation-lines");
+      const countEl = document.getElementById("constellation-count");
+      const msgTitle = document.getElementById("constellation-msg-title");
+      const msgText = document.getElementById("constellation-msg-text");
+
+      const discoveredOrder = [];
+      const discoveredSet = new Set();
+      const total = STORY_CONFIG.littleThings.length;
+
+      STORY_CONFIG.littleThings.forEach((item, index) => {
+        const btn = el("button", "constellation-node");
+        btn.type = "button";
+        btn.style.left = `${item.x}%`;
+        btn.style.top = `${item.y}%`;
+        btn.setAttribute("aria-label", `ছোট্ট ভালোলাগা ${item.label}`);
+        btn.innerHTML = getIconSvg(item.shape);
+
+        btn.addEventListener("click", () => {
+          document.querySelectorAll(".constellation-node.is-active").forEach((n) => n.classList.remove("is-active"));
+          btn.classList.remove("is-ping");
+          void btn.offsetWidth;
+          btn.classList.add("is-active", "is-found", "is-ping");
+
+          if (!discoveredSet.has(index)) {
+            discoveredSet.add(index);
+            discoveredOrder.push(index);
+
+            if (discoveredOrder.length > 1) {
+              const prevItem = STORY_CONFIG.littleThings[discoveredOrder[discoveredOrder.length - 2]];
+              const line = document.createElementNS("http://www.w3.org/2000/svg", "line");
+              line.setAttribute("x1", String(prevItem.x));
+              line.setAttribute("y1", String(prevItem.y));
+              line.setAttribute("x2", String(item.x));
+              line.setAttribute("y2", String(item.y));
+              line.setAttribute("stroke", "rgba(223, 184, 112, 0.5)");
+              line.setAttribute("stroke-width", "0.38");
+              line.setAttribute("class", "constellation-line-anim");
+              linesSvg.appendChild(line);
+            }
+          }
+
+          const count = discoveredSet.size;
+          countEl.textContent = count === total
+            ? `সবগুলো ${toBanglaDigits(total)} টি ভালোলাগা খুঁজে পেয়েছো`
+            : `${toBanglaDigits(count)} টি খুঁজে পেয়েছো, মোট ${toBanglaDigits(total)} টি`;
+
+          msgText.classList.add("is-switching");
+          setTimeout(() => {
+            msgTitle.textContent = count === total
+              ? "তুমি আকাশের প্রতিটি তারাই খুঁজে পেয়েছো"
+              : `ছোট্ট ভালোলাগা ${item.label}`;
+            msgText.textContent = item.text;
+            msgText.classList.remove("is-switching");
+          }, REDUCED_MOTION ? 0 : 180);
+        });
+
+        sky.appendChild(btn);
+      });
+    }
+
+    function renderSurprise() {
+      document.getElementById("surprise-message").textContent = STORY_CONFIG.surprise.message;
+      document.getElementById("closing-happy").textContent = STORY_CONFIG.surprise.happyLine;
+      document.getElementById("closing-line").textContent = STORY_CONFIG.surprise.subLine;
+      document.getElementById("closing-signature").textContent = STORY_CONFIG.surprise.signature;
+
+      const pre = document.getElementById("surprise-pre");
+      const reveal = document.getElementById("surprise-reveal");
+      const openBtn = document.getElementById("surprise-btn");
+      const replayBtn = document.getElementById("replay-fireworks-btn");
+
+      openBtn.addEventListener("click", () => {
+        pre.style.opacity = "0";
+        pre.style.transform = "translateY(-14px)";
+        setTimeout(() => {
+          pre.style.display = "none";
+          reveal.classList.add("is-open");
+          launchFireworksShow(10);
+        }, REDUCED_MOTION ? 0 : 320);
+      });
+
+      replayBtn.addEventListener("click", () => {
+        launchFireworksShow(8);
+      });
+    }
+
+    /* =====================================================================
+       LOCK SCREEN RAIN & COUNTDOWN (BANGLADESH TIME UTC+6)
+    ===================================================================== */
+    function initLockRain() {
+      const layer = document.getElementById("lock-rain-layer");
+      if (REDUCED_MOTION) return;
+      const count = IS_SMALL_SCREEN ? 24 : 46;
+      for (let i = 0; i < count; i++) {
+        const drop = el("span", "lock-raindrop");
+        drop.style.left = `${(Math.random() * 100).toFixed(2)}%`;
+        drop.style.height = `${(36 + Math.random() * 62).toFixed(0)}px`;
+        drop.style.animationDuration = `${(1.1 + Math.random() * 1.4).toFixed(2)}s`;
+        drop.style.animationDelay = `${(-Math.random() * 2.5).toFixed(2)}s`;
+        layer.appendChild(drop);
+      }
+    }
+
+    const TARGET_MS = (() => {
+      const parsed = Date.parse(STORY_CONFIG.unlockTimestamp);
+      return Number.isNaN(parsed) ? Date.UTC(2026, 11, 31, 18, 0, 0) : parsed;
+    })();
+
+    let isUnlocked = false;
+    let countdownTimer = null;
+
+    function showBanner(text) {
+      const banner = document.getElementById("celebration-banner");
+      banner.textContent = text;
+      banner.classList.add("is-visible");
+      setTimeout(() => banner.classList.remove("is-visible"), 4400);
+    }
+
+    function playHeroIntro() {
+      const steps = document.querySelectorAll(".hero-step");
+      steps.forEach((s) => s.classList.remove("is-shown"));
+      if (REDUCED_MOTION) {
+        steps.forEach((s) => s.classList.add("is-shown"));
+        return;
+      }
+      const delays = [140, 520, 1340, 2280, 3220, 4050];
+      steps.forEach((step, idx) => {
+        setTimeout(() => step.classList.add("is-shown"), delays[idx] || idx * 550);
+      });
+    }
+
+    function unlockStory(viaSecret) {
+      if (isUnlocked) return;
+      isUnlocked = true;
+      if (countdownTimer) clearInterval(countdownTimer);
+
+      const lockScreen = document.getElementById("lock-screen");
+      const app = document.getElementById("story-app");
+      const previewBadge = document.getElementById("preview-badge");
+
+      lockScreen.classList.add("is-unlocked");
+      document.body.classList.remove("is-locked");
+      app.removeAttribute("inert");
+      app.classList.add("is-ready");
+      window.scrollTo({ top: 0, behavior: "auto" });
+
+      /* Start the romantic background song smoothly */
+      hasAttemptedAutoPlay = true;
+      playBackgroundMusic(2200);
+
+      if (viaSecret) {
+        previewBadge.classList.add("is-visible");
+        showBanner("তাহমিদের জন্য প্রিভিউ মোড খোলা হয়েছে");
+      } else {
+        previewBadge.classList.remove("is-visible");
+        launchFireworksShow(9);
+        showBanner("শুভ নববর্ষ ২০২৭, আমার প্রিয় প্রত্তু");
+      }
+
+      setTimeout(playHeroIntro, 420);
+      observeReveals();
+    }
+
+    function relockStory() {
+      isUnlocked = false;
+      const lockScreen = document.getElementById("lock-screen");
+      const app = document.getElementById("story-app");
+      const previewBadge = document.getElementById("preview-badge");
+
+      previewBadge.classList.remove("is-visible");
+      app.classList.remove("is-ready");
+      app.setAttribute("inert", "");
+      document.body.classList.add("is-locked");
+      lockScreen.classList.remove("is-unlocked");
+      document.getElementById("secret-code-input").value = "";
+      document.getElementById("secret-feedback").textContent = "";
+      startCountdown();
+    }
+
+    function pad2(n) {
+      return String(Math.max(0, n)).padStart(2, "0");
+    }
+
+    let prevSec = "";
+    function updateCountdown() {
+      const diff = TARGET_MS - Date.now();
+      if (diff <= 0) {
+        ["cd-days", "cd-hours", "cd-minutes", "cd-seconds"].forEach((id) => {
+          document.getElementById(id).textContent = "00";
+        });
+        unlockStory(false);
+        return;
+      }
+
+      const totalSeconds = Math.floor(diff / 1000);
+      const days = Math.floor(totalSeconds / 86400);
+      const hours = Math.floor((totalSeconds % 86400) / 3600);
+      const minutes = Math.floor((totalSeconds % 3600) / 60);
+      const seconds = totalSeconds % 60;
+
+      document.getElementById("cd-days").textContent = pad2(days);
+      document.getElementById("cd-hours").textContent = pad2(hours);
+      document.getElementById("cd-minutes").textContent = pad2(minutes);
+
+      const secEl = document.getElementById("cd-seconds");
+      const secStr = pad2(seconds);
+      if (secStr !== prevSec) {
+        prevSec = secStr;
+        secEl.textContent = secStr;
+        secEl.classList.remove("tick");
+        void secEl.offsetWidth;
+        secEl.classList.add("tick");
+      }
+    }
+
+    function startCountdown() {
+      if (countdownTimer) clearInterval(countdownTimer);
+      updateCountdown();
+      if (!isUnlocked) {
+        countdownTimer = setInterval(updateCountdown, 1000);
+      }
+    }
+
+    function initSecretAccess() {
+      const toggleBtn = document.getElementById("secret-toggle-btn");
+      const wrap = document.getElementById("secret-form-wrap");
+      const form = document.getElementById("secret-form");
+      const input = document.getElementById("secret-code-input");
+      const feedback = document.getElementById("secret-feedback");
+      const lockCard = document.getElementById("lock-card");
+
+      toggleBtn.addEventListener("click", () => {
+        const open = wrap.classList.toggle("is-open");
+        toggleBtn.setAttribute("aria-expanded", String(open));
+        if (open) setTimeout(() => input.focus(), 140);
+      });
+
+      form.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const entered = input.value.trim().toUpperCase();
+        const expected = STORY_CONFIG.secretCode.trim().toUpperCase();
+        if (entered && entered === expected) {
+          feedback.textContent = "";
+          unlockStory(true);
+        } else {
+          feedback.textContent = "গোপন কোডটি মেলেনি। আবার চেষ্টা করো।";
+          lockCard.classList.remove("shake");
+          void lockCard.offsetWidth;
+          lockCard.classList.add("shake");
+          input.select();
+        }
+      });
+
+      document.getElementById("relock-btn").addEventListener("click", relockStory);
+    }
+
+    /* =====================================================================
+       NAVIGATION, PARALLAX, SPINE PROGRESS & SMOOTH REVEAL OBSERVER
+    ===================================================================== */
+    function initNavigationAndScroll() {
+      const nav = document.getElementById("site-nav");
+      const progress = document.getElementById("scroll-progress");
+      const menuBtn = document.getElementById("nav-menu-btn");
+      const drawer = document.getElementById("mobile-drawer");
+      const navLinks = Array.from(document.querySelectorAll(".nav-links a"));
+      const sections = navLinks.map((a) => document.querySelector(a.getAttribute("href"))).filter(Boolean);
+      const heroInner = document.getElementById("hero-inner");
+      const timelineContainer = document.getElementById("timeline-container");
+      const spineFill = document.getElementById("timeline-spine-fill");
+
+      menuBtn.addEventListener("click", () => {
+        const open = drawer.classList.toggle("is-open");
+        menuBtn.setAttribute("aria-expanded", String(open));
+      });
+
+      drawer.querySelectorAll("a").forEach((a) => {
+        a.addEventListener("click", () => {
+          drawer.classList.remove("is-open");
+          menuBtn.setAttribute("aria-expanded", "false");
+        });
+      });
+
+      document.getElementById("replay-intro-btn").addEventListener("click", playHeroIntro);
+
+      let ticking = false;
+      window.addEventListener("scroll", () => {
+        if (ticking) return;
+        ticking = true;
+        requestAnimationFrame(() => {
+          const scrollTop = window.scrollY || document.documentElement.scrollTop;
+          const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+          const pct = docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0;
+          progress.style.width = `${pct.toFixed(1)}%`;
+
+          nav.classList.toggle("is-visible", scrollTop > 180);
+
+          /* Subtle smooth parallax on hero section */
+          if (!REDUCED_MOTION && scrollTop < window.innerHeight * 1.1) {
+            const shift = scrollTop * 0.18;
+            const fade = Math.max(0, 1 - scrollTop / (window.innerHeight * 0.92));
+            heroInner.style.transform = `translate3d(0, ${shift.toFixed(1)}px, 0)`;
+            heroInner.style.opacity = fade.toFixed(3);
+          }
+
+          /* Progressive gold spine fill down the relationship timeline */
+          if (timelineContainer && spineFill) {
+            const rect = timelineContainer.getBoundingClientRect();
+            const viewMid = window.innerHeight * 0.62;
+            const filled = Math.max(0, Math.min(rect.height, viewMid - rect.top));
+            const spinePct = rect.height > 0 ? (filled / rect.height) * 100 : 0;
+            spineFill.style.height = `${spinePct.toFixed(1)}%`;
+          }
+
+          let activeId = "";
+          sections.forEach((sec) => {
+            const r = sec.getBoundingClientRect();
+            if (r.top <= window.innerHeight * 0.4 && r.bottom >= 120) {
+              activeId = `#${sec.id}`;
+            }
+          });
+          navLinks.forEach((a) => a.classList.toggle("is-active", a.getAttribute("href") === activeId));
+          ticking = false;
+        });
+      }, { passive: true });
+    }
+
+    function observeReveals() {
+      const nodes = document.querySelectorAll(".reveal, .reveal-left, .reveal-right");
+      if (!("IntersectionObserver" in window) || REDUCED_MOTION) {
+        nodes.forEach((n) => n.classList.add("is-in"));
+        return;
+      }
+      const io = new IntersectionObserver((entries, observer) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-in");
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
+
+      nodes.forEach((n) => io.observe(n));
+    }
+
+    /* =====================================================================
+       AMBIENT CANVAS: TWINKLING STARS & FLOATING HEARTS
+    ===================================================================== */
+    function initAmbientCanvas() {
+      const canvas = document.getElementById("ambient-canvas");
+      const ctx = canvas.getContext("2d");
+      if (!ctx || REDUCED_MOTION) return;
+
+      let width = 0, height = 0, dpr = 1;
+      let stars = [], hearts = [];
+
+      function resize() {
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        width = window.innerWidth;
+        height = window.innerHeight;
+        canvas.width = Math.floor(width * dpr);
+        canvas.height = Math.floor(height * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+        const starCount = width < 640 ? 48 : 88;
+        stars = Array.from({ length: starCount }, () => ({
+          x: Math.random() * width,
+          y: Math.random() * height,
+          r: 0.6 + Math.random() * 1.5,
+          alpha: 0.2 + Math.random() * 0.56,
+          speed: 0.008 + Math.random() * 0.018,
+          phase: Math.random() * Math.PI * 2,
+          gold: Math.random() > 0.44
+        }));
+
+        const heartCount = width < 640 ? 7 : 14;
+        hearts = Array.from({ length: heartCount }, () => ({
+          x: Math.random() * width,
+          y: Math.random() * height,
+          size: 5 + Math.random() * 7.5,
+          vy: 0.16 + Math.random() * 0.24,
+          vx: (Math.random() - 0.5) * 0.16,
+          alpha: 0.08 + Math.random() * 0.16,
+          phase: Math.random() * Math.PI * 2
+        }));
+      }
+
+      function drawHeart(x, y, size, alpha) {
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.scale(size / 14, size / 14);
+        ctx.globalAlpha = alpha;
+        ctx.fillStyle = "#f2b8c6";
+        ctx.beginPath();
+        ctx.moveTo(0, 4);
+        ctx.bezierCurveTo(-7, -2, -11, -10, -4, -12);
+        ctx.bezierCurveTo(-1, -13, 0, -9, 0, -8);
+        ctx.bezierCurveTo(0, -9, 1, -13, 4, -12);
+        ctx.bezierCurveTo(11, -10, 7, -2, 0, 4);
+        ctx.fill();
+        ctx.restore();
+      }
+
+      function loop(time) {
+        if (!document.hidden) {
+          ctx.clearRect(0, 0, width, height);
+
+          for (let i = 0; i < stars.length; i++) {
+            const s = stars[i];
+            const tw = 0.45 + 0.55 * Math.sin(time * 0.001 * (s.speed * 60) + s.phase);
+            ctx.beginPath();
+            ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+            ctx.fillStyle = s.gold
+              ? `rgba(243, 220, 171, ${(s.alpha * tw).toFixed(3)})`
+              : `rgba(245, 198, 210, ${(s.alpha * tw).toFixed(3)})`;
+            ctx.fill();
+          }
+
+          for (let i = 0; i < hearts.length; i++) {
+            const h = hearts[i];
+            h.y -= h.vy;
+            h.x += Math.sin(time * 0.00075 + h.phase) * 0.24 + h.vx;
+            if (h.y < -20) { h.y = height + 20; h.x = Math.random() * width; }
+            if (h.x < -20) h.x = width + 20;
+            if (h.x > width + 20) h.x = -20;
+            drawHeart(h.x, h.y, h.size, h.alpha);
+          }
+        }
+        requestAnimationFrame(loop);
+      }
+
+      resize();
+      window.addEventListener("resize", resize);
+      requestAnimationFrame(loop);
+    }
+
+    /* =====================================================================
+       FIREWORKS CELEBRATION ENGINE (with Smooth Trails)
+    ===================================================================== */
+    const fwCanvas = document.getElementById("fireworks-canvas");
+    const fwCtx = fwCanvas.getContext("2d");
+    let fwParticles = [];
+    let fwRockets = [];
+    let fwRunning = false;
+    let fwTimers = [];
+
+    function resizeFireworks() {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      fwCanvas.width = Math.floor(window.innerWidth * dpr);
+      fwCanvas.height = Math.floor(window.innerHeight * dpr);
+      fwCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+    resizeFireworks();
+    window.addEventListener("resize", resizeFireworks);
+
+    const FW_COLORS = ["#f3dcab", "#f5c6d2", "#e89cb0", "#dfb870", "#fff0f4", "#d95b7a"];
+
+    function spawnRocket() {
+      const w = window.innerWidth;
+      const h = window.innerHeight;
+      fwRockets.push({
+        x: w * (0.14 + Math.random() * 0.72),
+        y: h + 10,
+        targetY: h * (0.14 + Math.random() * 0.34),
+        vy: -(7.4 + Math.random() * 3.4),
+        vx: (Math.random() - 0.5) * 1.4,
+        color: FW_COLORS[Math.floor(Math.random() * FW_COLORS.length)]
+      });
+    }
+
+    function explodeRocket(x, y, baseColor) {
+      const count = IS_SMALL_SCREEN ? 46 : 74;
+      for (let i = 0; i < count; i++) {
+        const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.14;
+        const speed = 1.6 + Math.random() * 4.5;
+        fwParticles.push({
+          x, y,
+          px: x, py: y,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed,
+          alpha: 1,
+          decay: 0.011 + Math.random() * 0.014,
+          radius: 1.4 + Math.random() * 2,
+          color: Math.random() > 0.3 ? baseColor : FW_COLORS[Math.floor(Math.random() * FW_COLORS.length)]
+        });
+      }
+    }
+
+    function stepFireworks() {
+      const w = window.innerWidth;
+      const h = window.innerHeight;
+      fwCtx.clearRect(0, 0, w, h);
+
+      for (let i = fwRockets.length - 1; i >= 0; i--) {
+        const r = fwRockets[i];
+        r.x += r.vx;
+        r.y += r.vy;
+        r.vy += 0.06;
+
+        fwCtx.beginPath();
+        fwCtx.arc(r.x, r.y, 2.5, 0, Math.PI * 2);
+        fwCtx.fillStyle = r.color;
+        fwCtx.fill();
+
+        if (r.y <= r.targetY || r.vy >= -0.8) {
+          explodeRocket(r.x, r.y, r.color);
+          fwRockets.splice(i, 1);
+        }
+      }
+
+      for (let i = fwParticles.length - 1; i >= 0; i--) {
+        const p = fwParticles[i];
+        p.px = p.x;
+        p.py = p.y;
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vx *= 0.985;
+        p.vy = p.vy * 0.985 + 0.052;
+        p.alpha -= p.decay;
+
+        if (p.alpha <= 0) {
+          fwParticles.splice(i, 1);
+          continue;
+        }
+
+        fwCtx.globalAlpha = p.alpha * 0.55;
+        fwCtx.strokeStyle = p.color;
+        fwCtx.lineWidth = p.radius * 0.9;
+        fwCtx.beginPath();
+        fwCtx.moveTo(p.px, p.py);
+        fwCtx.lineTo(p.x, p.y);
+        fwCtx.stroke();
+
+        fwCtx.globalAlpha = p.alpha;
+        fwCtx.beginPath();
+        fwCtx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+        fwCtx.fillStyle = p.color;
+        fwCtx.fill();
+      }
+      fwCtx.globalAlpha = 1;
+
+      if (fwRockets.length > 0 || fwParticles.length > 0) {
+        requestAnimationFrame(stepFireworks);
+      } else {
+        fwRunning = false;
+        fwCanvas.classList.remove("is-active");
+      }
+    }
+
+    function launchFireworksShow(bursts) {
+      if (REDUCED_MOTION) return;
+      fwTimers.forEach((t) => clearTimeout(t));
+      fwTimers = [];
+      fwCanvas.classList.add("is-active");
+
+      for (let i = 0; i < bursts; i++) {
+        fwTimers.push(setTimeout(() => {
+          spawnRocket();
+          if (!fwRunning) {
+            fwRunning = true;
+            requestAnimationFrame(stepFireworks);
+          }
+        }, i * 410));
+      }
+    }
+
+    /* =====================================================================
+       BOOTSTRAP
+    ===================================================================== */
+    function init() {
+      initLockRain();
+      renderTimeline();
+      renderCampus();
+      renderLoveLetter();
+      renderPersonalities();
+      renderOpenWhen();
+      renderPromises();
+      renderConstellation();
+      renderSurprise();
+      initNavigationAndScroll();
+      initSecretAccess();
+      initFirstGestureMusic();
+      initAmbientCanvas();
+      startCountdown();
+    }
+
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", init);
+    } else {
+      init();
+    }
+  </script>
+</body>
+</html>
